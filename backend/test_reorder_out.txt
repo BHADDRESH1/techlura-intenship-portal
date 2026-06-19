@@ -1,0 +1,572 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.0, pluggy-1.6.0
+rootdir: C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend
+plugins: anyio-4.14.0, asyncio-1.4.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 4 items / 3 deselected / 1 selected
+
+tests\test_modules.py F                                                  [100%]
+
+================================== FAILURES ===================================
+______________________ test_modules_crud_and_reordering _______________________
+tests\test_modules.py:120: in test_modules_crud_and_reordering
+    assert del_res.json()["data"]["deleted_at"] is not None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'deleted_at'
+---------------------------- Captured stdout call -----------------------------
+2026-06-19 11:30:19,056 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-06-19 11:30:19,056 INFO sqlalchemy.engine.Engine SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ? AND users.deleted_at IS NULL
+2026-06-19 11:30:19,064 INFO sqlalchemy.engine.Engine [generated in 0.00191s] ('admin@techlura.com',)
+2026-06-19 11:30:19,065 INFO sqlalchemy.engine.Engine SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+2026-06-19 11:30:19,065 INFO sqlalchemy.engine.Engine [generated in 0.00024s] ('d15306bf25f04f7f94bd1b6f42493ff6',)
+2026-06-19 11:30:19,264 INFO sqlalchemy.engine.Engine COMMIT
+2026-06-19 11:30:19,298 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-06-19 11:30:19,299 INFO sqlalchemy.engine.Engine SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ?
+2026-06-19 11:30:19,299 INFO sqlalchemy.engine.Engine [generated in 0.00015s] ('admin@techlura.com',)
+2026-06-19 11:30:19,299 INFO sqlalchemy.engine.Engine SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+2026-06-19 11:30:19,299 INFO sqlalchemy.engine.Engine [cached since 0.2329s ago] ('d15306bf25f04f7f94bd1b6f42493ff6',)
+2026-06-19 11:30:19,299 INFO sqlalchemy.engine.Engine SELECT internship_programs.code 
+FROM internship_programs 
+WHERE internship_programs.code LIKE ?
+2026-06-19 11:30:19,299 INFO sqlalchemy.engine.Engine [generated in 0.00015s] ('AI-2026-%',)
+2026-06-19 11:30:19,305 INFO sqlalchemy.engine.Engine SELECT internship_programs.code, internship_programs.title, internship_programs.short_description, internship_programs.description, internship_programs.duration, internship_programs.category, internship_programs.mode, internship_programs.price, internship_programs.start_date, internship_programs.end_date, internship_programs.eligibility, internship_programs.skills_required, internship_programs.required_skills, internship_programs.skills_learned, internship_programs.outcome, internship_programs.learning_outcomes, internship_programs.projects_included, internship_programs.certificate_included, internship_programs.offer_letter_included, internship_programs.certificates_issued, internship_programs.maximum_seats, internship_programs.status, internship_programs.opening_date, internship_programs.closing_date, internship_programs.max_applications, internship_programs.auto_close_seats, internship_programs.allow_waitlist, internship_programs.slug, internship_programs.meta_title, internship_programs.meta_description, internship_programs.thumbnail_url, internship_programs.brochure_url, internship_programs.primary_mentor_id, internship_programs.secondary_mentor_id, internship_programs.id, internship_programs.created_at, internship_programs.updated_at, internship_programs.deleted_at, internship_programs.created_by, internship_programs.updated_by 
+FROM internship_programs 
+WHERE internship_programs.slug = ?
+2026-06-19 11:30:19,305 INFO sqlalchemy.engine.Engine [generated in 0.00026s] ('module-test-program-173d14',)
+2026-06-19 11:30:19,309 INFO sqlalchemy.engine.Engine INSERT INTO internship_programs (code, title, short_description, description, duration, category, mode, price, start_date, end_date, eligibility, skills_required, required_skills, skills_learned, outcome, learning_outcomes, projects_included, certificate_included, offer_letter_included, certificates_issued, maximum_seats, status, opening_date, closing_date, max_applications, auto_close_seats, allow_waitlist, slug, meta_title, meta_description, thumbnail_url, brochure_url, primary_mentor_id, secondary_mentor_id, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+2026-06-19 11:30:19,309 INFO sqlalchemy.engine.Engine [generated in 0.00030s] ('AI-2026-023', 'Module Test Program 173d14', None, None, None, 'AI', 'Online', 0.0, None, None, None, None, None, None, None, None, None, 1, 1, 0, 50, 'Applications Open', None, None, None, 1, 0, 'module-test-program-173d14', None, None, None, None, None, None, '86cdc8d76f4f40199adac17beaaabb4a', None, 'admin@techlura.com', 'admin@techlura.com')
+2026-06-19 11:30:19,311 INFO sqlalchemy.engine.Engine INSERT INTO audit_logs (action, ip_address, details, user_id, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+2026-06-19 11:30:19,311 INFO sqlalchemy.engine.Engine [generated in 0.00023s] ('CREATE_PROGRAM', None, "Program 'Module Test Program 173d14' (Code: AI-2026-023) created.", 'b6d1ba432d5c46938cb0487d36c14169', '90a04942b99042f28dcb407234a7ae9c', None, None, None)
+2026-06-19 11:30:19,311 INFO sqlalchemy.engine.Engine SELECT internship_programs.code, internship_programs.title, internship_programs.short_description, internship_programs.description, internship_programs.duration, internship_programs.category, internship_programs.mode, internship_programs.price, internship_programs.start_date, internship_programs.end_date, internship_programs.eligibility, internship_programs.skills_required, internship_programs.required_skills, internship_programs.skills_learned, internship_programs.outcome, internship_programs.learning_outcomes, internship_programs.projects_included, internship_programs.certificate_included, internship_programs.offer_letter_included, internship_programs.certificates_issued, internship_programs.maximum_seats, internship_programs.status, internship_programs.opening_date, internship_programs.closing_date, internship_programs.max_applications, internship_programs.auto_close_seats, internship_programs.allow_waitlist, internship_programs.slug, internship_programs.meta_title, internship_programs.meta_description, internship_programs.thumbnail_url, internship_programs.brochure_url, internship_programs.primary_mentor_id, internship_programs.secondary_mentor_id, internship_programs.id, internship_programs.created_at, internship_programs.updated_at, internship_programs.deleted_at, internship_programs.created_by, internship_programs.updated_by 
+FROM internship_programs 
+WHERE internship_programs.id = ? AND internship_programs.deleted_at IS NULL
+2026-06-19 11:30:19,311 INFO sqlalchemy.engine.Engine [generated in 0.00020s] ('86cdc8d76f4f40199adac17beaaabb4a',)
+2026-06-19 11:30:19,319 INFO sqlalchemy.engine.Engine SELECT program_modules.program_id AS program_modules_program_id, program_modules.module_title AS program_modules_module_title, program_modules.module_description AS program_modules_module_description, program_modules.learning_objectives AS program_modules_learning_objectives, program_modules.estimated_duration AS program_modules_estimated_duration, program_modules.module_order AS program_modules_module_order, program_modules.unlock_type AS program_modules_unlock_type, program_modules.unlock_date AS program_modules_unlock_date, program_modules.is_manually_unlocked AS program_modules_is_manually_unlocked, program_modules.prerequisite_module_id AS program_modules_prerequisite_module_id, program_modules.is_published AS program_modules_is_published, program_modules.id AS program_modules_id, program_modules.created_at AS program_modules_created_at, program_modules.updated_at AS program_modules_updated_at, program_modules.deleted_at AS program_modules_deleted_at, program_modules.created_by AS program_modules_created_by, program_modules.updated_by AS program_modules_updated_by 
+FROM program_modules 
+WHERE program_modules.program_id IN (?) ORDER BY program_modules.module_order
+2026-06-19 11:30:19,319 INFO sqlalchemy.engine.Engine [generated in 0.00024s] ('86cdc8d76f4f40199adac17beaaabb4a',)
+2026-06-19 11:30:19,322 INFO sqlalchemy.engine.Engine COMMIT
+2026-06-19 11:30:19,342 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-06-19 11:30:19,342 INFO sqlalchemy.engine.Engine SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ?
+2026-06-19 11:30:19,342 INFO sqlalchemy.engine.Engine [cached since 0.04903s ago] ('admin@techlura.com',)
+2026-06-19 11:30:19,348 INFO sqlalchemy.engine.Engine SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+2026-06-19 11:30:19,348 INFO sqlalchemy.engine.Engine [cached since 0.2812s ago] ('d15306bf25f04f7f94bd1b6f42493ff6',)
+2026-06-19 11:30:19,348 INFO sqlalchemy.engine.Engine SELECT internship_programs.code, internship_programs.title, internship_programs.short_description, internship_programs.description, internship_programs.duration, internship_programs.category, internship_programs.mode, internship_programs.price, internship_programs.start_date, internship_programs.end_date, internship_programs.eligibility, internship_programs.skills_required, internship_programs.required_skills, internship_programs.skills_learned, internship_programs.outcome, internship_programs.learning_outcomes, internship_programs.projects_included, internship_programs.certificate_included, internship_programs.offer_letter_included, internship_programs.certificates_issued, internship_programs.maximum_seats, internship_programs.status, internship_programs.opening_date, internship_programs.closing_date, internship_programs.max_applications, internship_programs.auto_close_seats, internship_programs.allow_waitlist, internship_programs.slug, internship_programs.meta_title, internship_programs.meta_description, internship_programs.thumbnail_url, internship_programs.brochure_url, internship_programs.primary_mentor_id, internship_programs.secondary_mentor_id, internship_programs.id, internship_programs.created_at, internship_programs.updated_at, internship_programs.deleted_at, internship_programs.created_by, internship_programs.updated_by 
+FROM internship_programs 
+WHERE internship_programs.id = ? AND internship_programs.deleted_at IS NULL
+2026-06-19 11:30:19,348 INFO sqlalchemy.engine.Engine [generated in 0.00019s] ('86cdc8d76f4f40199adac17beaaabb4a',)
+2026-06-19 11:30:19,348 INFO sqlalchemy.engine.Engine INSERT INTO program_modules (program_id, module_title, module_description, learning_objectives, estimated_duration, module_order, unlock_type, unlock_date, is_manually_unlocked, prerequisite_module_id, is_published, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+2026-06-19 11:30:19,348 INFO sqlalchemy.engine.Engine [generated in 0.00019s] ('86cdc8d76f4f40199adac17beaaabb4a', 'Introduction to Neural Networks', 'Foundational math and linear nodes.', None, '4 Hours', 1, 'immediate', None, 0, None, 0, '0ed5710a950c4473adc9841d0c84168a', None, 'admin@techlura.com', 'admin@techlura.com')
+2026-06-19 11:30:19,348 INFO sqlalchemy.engine.Engine INSERT INTO audit_logs (action, ip_address, details, user_id, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+2026-06-19 11:30:19,348 INFO sqlalchemy.engine.Engine [cached since 0.04269s ago] ('Module Created', None, "Module 'Introduction to Neural Networks' created for program code AI-2026-023.", 'b6d1ba432d5c46938cb0487d36c14169', 'f64970ee962949caa88c8ae97a03f72d', None, None, None)
+2026-06-19 11:30:19,358 INFO sqlalchemy.engine.Engine SELECT program_modules.program_id, program_modules.module_title, program_modules.module_description, program_modules.learning_objectives, program_modules.estimated_duration, program_modules.module_order, program_modules.unlock_type, program_modules.unlock_date, program_modules.is_manually_unlocked, program_modules.prerequisite_module_id, program_modules.is_published, program_modules.id, program_modules.created_at, program_modules.updated_at, program_modules.deleted_at, program_modules.created_by, program_modules.updated_by 
+FROM program_modules 
+WHERE program_modules.id = ? AND program_modules.deleted_at IS NULL
+2026-06-19 11:30:19,358 INFO sqlalchemy.engine.Engine [generated in 0.00044s] ('0ed5710a950c4473adc9841d0c84168a',)
+2026-06-19 11:30:19,358 INFO sqlalchemy.engine.Engine SELECT module_resources.module_id AS module_resources_module_id, module_resources.resource_title AS module_resources_resource_title, module_resources.resource_description AS module_resources_resource_description, module_resources.resource_category AS module_resources_resource_category, module_resources.resource_type AS module_resources_resource_type, module_resources.storage_url AS module_resources_storage_url, module_resources.external_url AS module_resources_external_url, module_resources.display_order AS module_resources_display_order, module_resources.id AS module_resources_id, module_resources.created_at AS module_resources_created_at, module_resources.updated_at AS module_resources_updated_at, module_resources.deleted_at AS module_resources_deleted_at, module_resources.created_by AS module_resources_created_by, module_resources.updated_by AS module_resources_updated_by 
+FROM module_resources 
+WHERE module_resources.module_id IN (?) ORDER BY module_resources.display_order
+2026-06-19 11:30:19,358 INFO sqlalchemy.engine.Engine [generated in 0.00018s] ('0ed5710a950c4473adc9841d0c84168a',)
+2026-06-19 11:30:19,358 INFO sqlalchemy.engine.Engine COMMIT
+2026-06-19 11:30:19,372 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-06-19 11:30:19,372 INFO sqlalchemy.engine.Engine SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ?
+2026-06-19 11:30:19,372 INFO sqlalchemy.engine.Engine [cached since 0.07419s ago] ('admin@techlura.com',)
+2026-06-19 11:30:19,372 INFO sqlalchemy.engine.Engine SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+2026-06-19 11:30:19,375 INFO sqlalchemy.engine.Engine [cached since 0.3062s ago] ('d15306bf25f04f7f94bd1b6f42493ff6',)
+2026-06-19 11:30:19,376 INFO sqlalchemy.engine.Engine SELECT internship_programs.code, internship_programs.title, internship_programs.short_description, internship_programs.description, internship_programs.duration, internship_programs.category, internship_programs.mode, internship_programs.price, internship_programs.start_date, internship_programs.end_date, internship_programs.eligibility, internship_programs.skills_required, internship_programs.required_skills, internship_programs.skills_learned, internship_programs.outcome, internship_programs.learning_outcomes, internship_programs.projects_included, internship_programs.certificate_included, internship_programs.offer_letter_included, internship_programs.certificates_issued, internship_programs.maximum_seats, internship_programs.status, internship_programs.opening_date, internship_programs.closing_date, internship_programs.max_applications, internship_programs.auto_close_seats, internship_programs.allow_waitlist, internship_programs.slug, internship_programs.meta_title, internship_programs.meta_description, internship_programs.thumbnail_url, internship_programs.brochure_url, internship_programs.primary_mentor_id, internship_programs.secondary_mentor_id, internship_programs.id, internship_programs.created_at, internship_programs.updated_at, internship_programs.deleted_at, internship_programs.created_by, internship_programs.updated_by 
+FROM internship_programs 
+WHERE internship_programs.id = ? AND internship_programs.deleted_at IS NULL
+2026-06-19 11:30:19,376 INFO sqlalchemy.engine.Engine [cached since 0.02503s ago] ('86cdc8d76f4f40199adac17beaaabb4a',)
+2026-06-19 11:30:19,378 INFO sqlalchemy.engine.Engine INSERT INTO program_modules (program_id, module_title, module_description, learning_objectives, estimated_duration, module_order, unlock_type, unlock_date, is_manually_unlocked, prerequisite_module_id, is_published, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+2026-06-19 11:30:19,378 INFO sqlalchemy.engine.Engine [cached since 0.0251s ago] ('86cdc8d76f4f40199adac17beaaabb4a', 'Backpropagation', 'Chain rule and gradient descent computation.', None, '6 Hours', 2, 'sequential', None, 0, '0ed5710a950c4473adc9841d0c84168a', 0, '1143d236c523471ab63ee61c1f91972d', None, 'admin@techlura.com', 'admin@techlura.com')
+2026-06-19 11:30:19,378 INFO sqlalchemy.engine.Engine INSERT INTO audit_logs (action, ip_address, details, user_id, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+2026-06-19 11:30:19,378 INFO sqlalchemy.engine.Engine [cached since 0.06788s ago] ('Module Created', None, "Module 'Backpropagation' created for program code AI-2026-023.", 'b6d1ba432d5c46938cb0487d36c14169', '274238bbc5bc495e97d28e5101abc58e', None, None, None)
+2026-06-19 11:30:19,378 INFO sqlalchemy.engine.Engine SELECT program_modules.program_id, program_modules.module_title, program_modules.module_description, program_modules.learning_objectives, program_modules.estimated_duration, program_modules.module_order, program_modules.unlock_type, program_modules.unlock_date, program_modules.is_manually_unlocked, program_modules.prerequisite_module_id, program_modules.is_published, program_modules.id, program_modules.created_at, program_modules.updated_at, program_modules.deleted_at, program_modules.created_by, program_modules.updated_by 
+FROM program_modules 
+WHERE program_modules.id = ? AND program_modules.deleted_at IS NULL
+2026-06-19 11:30:19,378 INFO sqlalchemy.engine.Engine [cached since 0.02462s ago] ('1143d236c523471ab63ee61c1f91972d',)
+2026-06-19 11:30:19,384 INFO sqlalchemy.engine.Engine SELECT program_modules.id AS program_modules_id, program_modules.program_id AS program_modules_program_id, program_modules.module_title AS program_modules_module_title, program_modules.module_description AS program_modules_module_description, program_modules.learning_objectives AS program_modules_learning_objectives, program_modules.estimated_duration AS program_modules_estimated_duration, program_modules.module_order AS program_modules_module_order, program_modules.unlock_type AS program_modules_unlock_type, program_modules.unlock_date AS program_modules_unlock_date, program_modules.is_manually_unlocked AS program_modules_is_manually_unlocked, program_modules.prerequisite_module_id AS program_modules_prerequisite_module_id, program_modules.is_published AS program_modules_is_published, program_modules.created_at AS program_modules_created_at, program_modules.updated_at AS program_modules_updated_at, program_modules.deleted_at AS program_modules_deleted_at, program_modules.created_by AS program_modules_created_by, program_modules.updated_by AS program_modules_updated_by 
+FROM program_modules 
+WHERE program_modules.id IN (?)
+2026-06-19 11:30:19,384 INFO sqlalchemy.engine.Engine [generated in 0.00021s] ('0ed5710a950c4473adc9841d0c84168a',)
+2026-06-19 11:30:19,387 INFO sqlalchemy.engine.Engine SELECT module_resources.module_id AS module_resources_module_id, module_resources.resource_title AS module_resources_resource_title, module_resources.resource_description AS module_resources_resource_description, module_resources.resource_category AS module_resources_resource_category, module_resources.resource_type AS module_resources_resource_type, module_resources.storage_url AS module_resources_storage_url, module_resources.external_url AS module_resources_external_url, module_resources.display_order AS module_resources_display_order, module_resources.id AS module_resources_id, module_resources.created_at AS module_resources_created_at, module_resources.updated_at AS module_resources_updated_at, module_resources.deleted_at AS module_resources_deleted_at, module_resources.created_by AS module_resources_created_by, module_resources.updated_by AS module_resources_updated_by 
+FROM module_resources 
+WHERE module_resources.module_id IN (?) ORDER BY module_resources.display_order
+2026-06-19 11:30:19,387 INFO sqlalchemy.engine.Engine [cached since 0.02612s ago] ('1143d236c523471ab63ee61c1f91972d',)
+2026-06-19 11:30:19,387 INFO sqlalchemy.engine.Engine COMMIT
+2026-06-19 11:30:19,397 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-06-19 11:30:19,397 INFO sqlalchemy.engine.Engine SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ?
+2026-06-19 11:30:19,397 INFO sqlalchemy.engine.Engine [cached since 0.09939s ago] ('admin@techlura.com',)
+2026-06-19 11:30:19,398 INFO sqlalchemy.engine.Engine SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+2026-06-19 11:30:19,398 INFO sqlalchemy.engine.Engine [cached since 0.3316s ago] ('d15306bf25f04f7f94bd1b6f42493ff6',)
+2026-06-19 11:30:19,398 INFO sqlalchemy.engine.Engine SELECT program_modules.program_id, program_modules.module_title, program_modules.module_description, program_modules.learning_objectives, program_modules.estimated_duration, program_modules.module_order, program_modules.unlock_type, program_modules.unlock_date, program_modules.is_manually_unlocked, program_modules.prerequisite_module_id, program_modules.is_published, program_modules.id, program_modules.created_at, program_modules.updated_at, program_modules.deleted_at, program_modules.created_by, program_modules.updated_by 
+FROM program_modules 
+WHERE program_modules.id = ? AND program_modules.deleted_at IS NULL
+2026-06-19 11:30:19,398 INFO sqlalchemy.engine.Engine [generated in 0.00014s] ('0ed5710a950c4473adc9841d0c84168a',)
+2026-06-19 11:30:19,398 INFO sqlalchemy.engine.Engine INSERT INTO audit_logs (action, ip_address, details, user_id, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+2026-06-19 11:30:19,398 INFO sqlalchemy.engine.Engine [cached since 0.08961s ago] ('Module Published', None, "Module 'Introduction to Neural Networks' publication state changed.", 'b6d1ba432d5c46938cb0487d36c14169', 'cabf6488bf4b4180b4e46f7547d787d5', None, None, None)
+2026-06-19 11:30:19,398 INFO sqlalchemy.engine.Engine UPDATE program_modules SET is_published=?, updated_at=CURRENT_TIMESTAMP WHERE program_modules.id = ?
+2026-06-19 11:30:19,398 INFO sqlalchemy.engine.Engine [generated in 0.00018s] (1, '0ed5710a950c4473adc9841d0c84168a')
+2026-06-19 11:30:19,398 INFO sqlalchemy.engine.Engine SELECT program_modules.program_id, program_modules.module_title, program_modules.module_description, program_modules.learning_objectives, program_modules.estimated_duration, program_modules.module_order, program_modules.unlock_type, program_modules.unlock_date, program_modules.is_manually_unlocked, program_modules.prerequisite_module_id, program_modules.is_published, program_modules.id, program_modules.created_at, program_modules.updated_at, program_modules.deleted_at, program_modules.created_by, program_modules.updated_by 
+FROM program_modules 
+WHERE program_modules.id = ? AND program_modules.deleted_at IS NULL
+2026-06-19 11:30:19,398 INFO sqlalchemy.engine.Engine [cached since 0.04901s ago] ('0ed5710a950c4473adc9841d0c84168a',)
+2026-06-19 11:30:19,398 INFO sqlalchemy.engine.Engine SELECT module_resources.module_id AS module_resources_module_id, module_resources.resource_title AS module_resources_resource_title, module_resources.resource_description AS module_resources_resource_description, module_resources.resource_category AS module_resources_resource_category, module_resources.resource_type AS module_resources_resource_type, module_resources.storage_url AS module_resources_storage_url, module_resources.external_url AS module_resources_external_url, module_resources.display_order AS module_resources_display_order, module_resources.id AS module_resources_id, module_resources.created_at AS module_resources_created_at, module_resources.updated_at AS module_resources_updated_at, module_resources.deleted_at AS module_resources_deleted_at, module_resources.created_by AS module_resources_created_by, module_resources.updated_by AS module_resources_updated_by 
+FROM module_resources 
+WHERE module_resources.module_id IN (?) ORDER BY module_resources.display_order
+2026-06-19 11:30:19,398 INFO sqlalchemy.engine.Engine [cached since 0.04746s ago] ('0ed5710a950c4473adc9841d0c84168a',)
+2026-06-19 11:30:19,398 INFO sqlalchemy.engine.Engine COMMIT
+2026-06-19 11:30:19,412 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-06-19 11:30:19,412 INFO sqlalchemy.engine.Engine SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ?
+2026-06-19 11:30:19,412 INFO sqlalchemy.engine.Engine [cached since 0.1212s ago] ('admin@techlura.com',)
+2026-06-19 11:30:19,412 INFO sqlalchemy.engine.Engine SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+2026-06-19 11:30:19,412 INFO sqlalchemy.engine.Engine [cached since 0.3539s ago] ('d15306bf25f04f7f94bd1b6f42493ff6',)
+2026-06-19 11:30:19,412 INFO sqlalchemy.engine.Engine SELECT program_modules.program_id, program_modules.module_title, program_modules.module_description, program_modules.learning_objectives, program_modules.estimated_duration, program_modules.module_order, program_modules.unlock_type, program_modules.unlock_date, program_modules.is_manually_unlocked, program_modules.prerequisite_module_id, program_modules.is_published, program_modules.id, program_modules.created_at, program_modules.updated_at, program_modules.deleted_at, program_modules.created_by, program_modules.updated_by 
+FROM program_modules 
+WHERE program_modules.id = ? AND program_modules.deleted_at IS NULL
+2026-06-19 11:30:19,412 INFO sqlalchemy.engine.Engine [cached since 0.02178s ago] ('0ed5710a950c4473adc9841d0c84168a',)
+2026-06-19 11:30:19,412 INFO sqlalchemy.engine.Engine SELECT program_modules.program_id, program_modules.module_title, program_modules.module_description, program_modules.learning_objectives, program_modules.estimated_duration, program_modules.module_order, program_modules.unlock_type, program_modules.unlock_date, program_modules.is_manually_unlocked, program_modules.prerequisite_module_id, program_modules.is_published, program_modules.id, program_modules.created_at, program_modules.updated_at, program_modules.deleted_at, program_modules.created_by, program_modules.updated_by 
+FROM program_modules 
+WHERE program_modules.id = ? AND program_modules.deleted_at IS NULL
+2026-06-19 11:30:19,412 INFO sqlalchemy.engine.Engine [cached since 0.02276s ago] ('1143d236c523471ab63ee61c1f91972d',)
+2026-06-19 11:30:19,426 INFO sqlalchemy.engine.Engine UPDATE program_modules SET module_order=?, updated_at=CURRENT_TIMESTAMP WHERE program_modules.id = ?
+2026-06-19 11:30:19,426 INFO sqlalchemy.engine.Engine [generated in 0.00019s] [(10, '0ed5710a950c4473adc9841d0c84168a'), (20, '1143d236c523471ab63ee61c1f91972d')]
+2026-06-19 11:30:19,426 INFO sqlalchemy.engine.Engine INSERT INTO audit_logs (action, ip_address, details, user_id, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+2026-06-19 11:30:19,426 INFO sqlalchemy.engine.Engine [cached since 0.1151s ago] ('Module Reordered', None, 'Learning modules reordered.', 'b6d1ba432d5c46938cb0487d36c14169', 'e8798a87b65b4b99a8db88b36a970ce3', None, None, None)
+2026-06-19 11:30:19,426 INFO sqlalchemy.engine.Engine COMMIT
+2026-06-19 11:30:19,437 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-06-19 11:30:19,439 INFO sqlalchemy.engine.Engine SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ?
+2026-06-19 11:30:19,439 INFO sqlalchemy.engine.Engine [cached since 0.1412s ago] ('admin@techlura.com',)
+2026-06-19 11:30:19,440 INFO sqlalchemy.engine.Engine SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+2026-06-19 11:30:19,440 INFO sqlalchemy.engine.Engine [cached since 0.3735s ago] ('d15306bf25f04f7f94bd1b6f42493ff6',)
+2026-06-19 11:30:19,444 INFO sqlalchemy.engine.Engine SELECT count(program_modules.id) AS count_1 
+FROM program_modules 
+WHERE program_modules.deleted_at IS NULL AND program_modules.program_id = ?
+2026-06-19 11:30:19,444 INFO sqlalchemy.engine.Engine [generated in 0.00014s] ('86cdc8d76f4f40199adac17beaaabb4a',)
+2026-06-19 11:30:19,446 INFO sqlalchemy.engine.Engine SELECT program_modules.program_id, program_modules.module_title, program_modules.module_description, program_modules.learning_objectives, program_modules.estimated_duration, program_modules.module_order, program_modules.unlock_type, program_modules.unlock_date, program_modules.is_manually_unlocked, program_modules.prerequisite_module_id, program_modules.is_published, program_modules.id, program_modules.created_at, program_modules.updated_at, program_modules.deleted_at, program_modules.created_by, program_modules.updated_by 
+FROM program_modules 
+WHERE program_modules.deleted_at IS NULL AND program_modules.program_id = ? ORDER BY program_modules.module_order ASC
+ LIMIT ? OFFSET ?
+2026-06-19 11:30:19,446 INFO sqlalchemy.engine.Engine [generated in 0.00025s] ('86cdc8d76f4f40199adac17beaaabb4a', 20, 0)
+2026-06-19 11:30:19,446 INFO sqlalchemy.engine.Engine SELECT internship_programs.id AS internship_programs_id, internship_programs.code AS internship_programs_code, internship_programs.title AS internship_programs_title, internship_programs.short_description AS internship_programs_short_description, internship_programs.description AS internship_programs_description, internship_programs.duration AS internship_programs_duration, internship_programs.category AS internship_programs_category, internship_programs.mode AS internship_programs_mode, internship_programs.price AS internship_programs_price, internship_programs.start_date AS internship_programs_start_date, internship_programs.end_date AS internship_programs_end_date, internship_programs.eligibility AS internship_programs_eligibility, internship_programs.skills_required AS internship_programs_skills_required, internship_programs.required_skills AS internship_programs_required_skills, internship_programs.skills_learned AS internship_programs_skills_learned, internship_programs.outcome AS internship_programs_outcome, internship_programs.learning_outcomes AS internship_programs_learning_outcomes, internship_programs.projects_included AS internship_programs_projects_included, internship_programs.certificate_included AS internship_programs_certificate_included, internship_programs.offer_letter_included AS internship_programs_offer_letter_included, internship_programs.certificates_issued AS internship_programs_certificates_issued, internship_programs.maximum_seats AS internship_programs_maximum_seats, internship_programs.status AS internship_programs_status, internship_programs.opening_date AS internship_programs_opening_date, internship_programs.closing_date AS internship_programs_closing_date, internship_programs.max_applications AS internship_programs_max_applications, internship_programs.auto_close_seats AS internship_programs_auto_close_seats, internship_programs.allow_waitlist AS internship_programs_allow_waitlist, internship_programs.slug AS internship_programs_slug, internship_programs.meta_title AS internship_programs_meta_title, internship_programs.meta_description AS internship_programs_meta_description, internship_programs.thumbnail_url AS internship_programs_thumbnail_url, internship_programs.brochure_url AS internship_programs_brochure_url, internship_programs.primary_mentor_id AS internship_programs_primary_mentor_id, internship_programs.secondary_mentor_id AS internship_programs_secondary_mentor_id, internship_programs.created_at AS internship_programs_created_at, internship_programs.updated_at AS internship_programs_updated_at, internship_programs.deleted_at AS internship_programs_deleted_at, internship_programs.created_by AS internship_programs_created_by, internship_programs.updated_by AS internship_programs_updated_by 
+FROM internship_programs 
+WHERE internship_programs.id IN (?)
+2026-06-19 11:30:19,446 INFO sqlalchemy.engine.Engine [generated in 0.00019s] ('86cdc8d76f4f40199adac17beaaabb4a',)
+2026-06-19 11:30:19,451 INFO sqlalchemy.engine.Engine SELECT program_modules.id AS program_modules_id, program_modules.program_id AS program_modules_program_id, program_modules.module_title AS program_modules_module_title, program_modules.module_description AS program_modules_module_description, program_modules.learning_objectives AS program_modules_learning_objectives, program_modules.estimated_duration AS program_modules_estimated_duration, program_modules.module_order AS program_modules_module_order, program_modules.unlock_type AS program_modules_unlock_type, program_modules.unlock_date AS program_modules_unlock_date, program_modules.is_manually_unlocked AS program_modules_is_manually_unlocked, program_modules.prerequisite_module_id AS program_modules_prerequisite_module_id, program_modules.is_published AS program_modules_is_published, program_modules.created_at AS program_modules_created_at, program_modules.updated_at AS program_modules_updated_at, program_modules.deleted_at AS program_modules_deleted_at, program_modules.created_by AS program_modules_created_by, program_modules.updated_by AS program_modules_updated_by 
+FROM program_modules 
+WHERE program_modules.id IN (?)
+2026-06-19 11:30:19,451 INFO sqlalchemy.engine.Engine [generated in 0.00016s] ('0ed5710a950c4473adc9841d0c84168a',)
+2026-06-19 11:30:19,452 INFO sqlalchemy.engine.Engine SELECT module_resources.module_id AS module_resources_module_id, module_resources.resource_title AS module_resources_resource_title, module_resources.resource_description AS module_resources_resource_description, module_resources.resource_category AS module_resources_resource_category, module_resources.resource_type AS module_resources_resource_type, module_resources.storage_url AS module_resources_storage_url, module_resources.external_url AS module_resources_external_url, module_resources.display_order AS module_resources_display_order, module_resources.id AS module_resources_id, module_resources.created_at AS module_resources_created_at, module_resources.updated_at AS module_resources_updated_at, module_resources.deleted_at AS module_resources_deleted_at, module_resources.created_by AS module_resources_created_by, module_resources.updated_by AS module_resources_updated_by 
+FROM module_resources 
+WHERE module_resources.module_id IN (?, ?) ORDER BY module_resources.display_order
+2026-06-19 11:30:19,452 INFO sqlalchemy.engine.Engine [generated in 0.00018s] ('0ed5710a950c4473adc9841d0c84168a', '1143d236c523471ab63ee61c1f91972d')
+2026-06-19 11:30:19,452 INFO sqlalchemy.engine.Engine SELECT module_resources.id 
+FROM module_resources 
+WHERE module_resources.module_id = ? AND module_resources.deleted_at IS NULL
+2026-06-19 11:30:19,455 INFO sqlalchemy.engine.Engine [generated in 0.00015s] ('0ed5710a950c4473adc9841d0c84168a',)
+2026-06-19 11:30:19,455 INFO sqlalchemy.engine.Engine SELECT module_resources.id 
+FROM module_resources 
+WHERE module_resources.module_id = ? AND module_resources.deleted_at IS NULL
+2026-06-19 11:30:19,456 INFO sqlalchemy.engine.Engine [cached since 0.001514s ago] ('1143d236c523471ab63ee61c1f91972d',)
+2026-06-19 11:30:19,456 INFO sqlalchemy.engine.Engine COMMIT
+2026-06-19 11:30:19,459 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-06-19 11:30:19,459 INFO sqlalchemy.engine.Engine SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ?
+2026-06-19 11:30:19,459 INFO sqlalchemy.engine.Engine [cached since 0.1651s ago] ('admin@techlura.com',)
+2026-06-19 11:30:19,464 INFO sqlalchemy.engine.Engine SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+2026-06-19 11:30:19,464 INFO sqlalchemy.engine.Engine [cached since 0.3971s ago] ('d15306bf25f04f7f94bd1b6f42493ff6',)
+2026-06-19 11:30:19,464 INFO sqlalchemy.engine.Engine SELECT program_modules.program_id, program_modules.module_title, program_modules.module_description, program_modules.learning_objectives, program_modules.estimated_duration, program_modules.module_order, program_modules.unlock_type, program_modules.unlock_date, program_modules.is_manually_unlocked, program_modules.prerequisite_module_id, program_modules.is_published, program_modules.id, program_modules.created_at, program_modules.updated_at, program_modules.deleted_at, program_modules.created_by, program_modules.updated_by 
+FROM program_modules 
+WHERE program_modules.id = ? AND program_modules.deleted_at IS NULL
+2026-06-19 11:30:19,464 INFO sqlalchemy.engine.Engine [cached since 0.1089s ago] ('1143d236c523471ab63ee61c1f91972d',)
+2026-06-19 11:30:19,468 INFO sqlalchemy.engine.Engine SELECT program_modules.id AS program_modules_id, program_modules.program_id AS program_modules_program_id, program_modules.module_title AS program_modules_module_title, program_modules.module_description AS program_modules_module_description, program_modules.learning_objectives AS program_modules_learning_objectives, program_modules.estimated_duration AS program_modules_estimated_duration, program_modules.module_order AS program_modules_module_order, program_modules.unlock_type AS program_modules_unlock_type, program_modules.unlock_date AS program_modules_unlock_date, program_modules.is_manually_unlocked AS program_modules_is_manually_unlocked, program_modules.prerequisite_module_id AS program_modules_prerequisite_module_id, program_modules.is_published AS program_modules_is_published, program_modules.created_at AS program_modules_created_at, program_modules.updated_at AS program_modules_updated_at, program_modules.deleted_at AS program_modules_deleted_at, program_modules.created_by AS program_modules_created_by, program_modules.updated_by AS program_modules_updated_by 
+FROM program_modules 
+WHERE program_modules.id IN (?)
+2026-06-19 11:30:19,468 INFO sqlalchemy.engine.Engine [cached since 0.08344s ago] ('0ed5710a950c4473adc9841d0c84168a',)
+2026-06-19 11:30:19,470 INFO sqlalchemy.engine.Engine SELECT module_resources.module_id AS module_resources_module_id, module_resources.resource_title AS module_resources_resource_title, module_resources.resource_description AS module_resources_resource_description, module_resources.resource_category AS module_resources_resource_category, module_resources.resource_type AS module_resources_resource_type, module_resources.storage_url AS module_resources_storage_url, module_resources.external_url AS module_resources_external_url, module_resources.display_order AS module_resources_display_order, module_resources.id AS module_resources_id, module_resources.created_at AS module_resources_created_at, module_resources.updated_at AS module_resources_updated_at, module_resources.deleted_at AS module_resources_deleted_at, module_resources.created_by AS module_resources_created_by, module_resources.updated_by AS module_resources_updated_by 
+FROM module_resources 
+WHERE module_resources.module_id IN (?) ORDER BY module_resources.display_order
+2026-06-19 11:30:19,470 INFO sqlalchemy.engine.Engine [cached since 0.1092s ago] ('1143d236c523471ab63ee61c1f91972d',)
+2026-06-19 11:30:19,470 INFO sqlalchemy.engine.Engine SELECT program_modules.program_id, program_modules.module_title, program_modules.module_description, program_modules.learning_objectives, program_modules.estimated_duration, program_modules.module_order, program_modules.unlock_type, program_modules.unlock_date, program_modules.is_manually_unlocked, program_modules.prerequisite_module_id, program_modules.is_published, program_modules.id, program_modules.created_at, program_modules.updated_at, program_modules.deleted_at, program_modules.created_by, program_modules.updated_by 
+FROM program_modules 
+WHERE program_modules.id = ?
+2026-06-19 11:30:19,470 INFO sqlalchemy.engine.Engine [generated in 0.00024s] ('1143d236c523471ab63ee61c1f91972d',)
+2026-06-19 11:30:19,474 INFO sqlalchemy.engine.Engine UPDATE program_modules SET updated_at=CURRENT_TIMESTAMP, deleted_at=CURRENT_TIMESTAMP WHERE program_modules.id = ?
+2026-06-19 11:30:19,474 INFO sqlalchemy.engine.Engine [generated in 0.00018s] ('1143d236c523471ab63ee61c1f91972d',)
+2026-06-19 11:30:19,476 INFO sqlalchemy.engine.Engine SELECT program_modules.program_id, program_modules.module_title, program_modules.module_description, program_modules.learning_objectives, program_modules.estimated_duration, program_modules.module_order, program_modules.unlock_type, program_modules.unlock_date, program_modules.is_manually_unlocked, program_modules.prerequisite_module_id, program_modules.is_published, program_modules.id, program_modules.created_at, program_modules.updated_at, program_modules.deleted_at, program_modules.created_by, program_modules.updated_by 
+FROM program_modules 
+WHERE program_modules.id = ?
+2026-06-19 11:30:19,476 INFO sqlalchemy.engine.Engine [generated in 0.00022s] ('1143d236c523471ab63ee61c1f91972d',)
+2026-06-19 11:30:19,476 INFO sqlalchemy.engine.Engine SELECT program_modules.program_id AS program_modules_program_id, program_modules.module_title AS program_modules_module_title, program_modules.module_description AS program_modules_module_description, program_modules.learning_objectives AS program_modules_learning_objectives, program_modules.estimated_duration AS program_modules_estimated_duration, program_modules.module_order AS program_modules_module_order, program_modules.unlock_type AS program_modules_unlock_type, program_modules.unlock_date AS program_modules_unlock_date, program_modules.is_manually_unlocked AS program_modules_is_manually_unlocked, program_modules.prerequisite_module_id AS program_modules_prerequisite_module_id, program_modules.is_published AS program_modules_is_published, program_modules.id AS program_modules_id, program_modules.created_at AS program_modules_created_at, program_modules.updated_at AS program_modules_updated_at, program_modules.deleted_at AS program_modules_deleted_at, program_modules.created_by AS program_modules_created_by, program_modules.updated_by AS program_modules_updated_by 
+FROM program_modules 
+WHERE program_modules.id = ?
+2026-06-19 11:30:19,476 INFO sqlalchemy.engine.Engine [generated in 0.00015s] ('0ed5710a950c4473adc9841d0c84168a',)
+2026-06-19 11:30:19,476 INFO sqlalchemy.engine.Engine SELECT module_resources.module_id AS module_resources_module_id, module_resources.resource_title AS module_resources_resource_title, module_resources.resource_description AS module_resources_resource_description, module_resources.resource_category AS module_resources_resource_category, module_resources.resource_type AS module_resources_resource_type, module_resources.storage_url AS module_resources_storage_url, module_resources.external_url AS module_resources_external_url, module_resources.display_order AS module_resources_display_order, module_resources.id AS module_resources_id, module_resources.created_at AS module_resources_created_at, module_resources.updated_at AS module_resources_updated_at, module_resources.deleted_at AS module_resources_deleted_at, module_resources.created_by AS module_resources_created_by, module_resources.updated_by AS module_resources_updated_by 
+FROM module_resources 
+WHERE ? = module_resources.module_id ORDER BY module_resources.display_order
+2026-06-19 11:30:19,476 INFO sqlalchemy.engine.Engine [generated in 0.00018s] ('1143d236c523471ab63ee61c1f91972d',)
+2026-06-19 11:30:19,476 INFO sqlalchemy.engine.Engine INSERT INTO audit_logs (action, ip_address, details, user_id, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+2026-06-19 11:30:19,476 INFO sqlalchemy.engine.Engine [cached since 0.1703s ago] ('Module Deleted', None, "Module 'Backpropagation' soft-deleted.", 'b6d1ba432d5c46938cb0487d36c14169', '3ccf0bb673314f009e4b650272b8c98b', None, None, None)
+2026-06-19 11:30:19,476 INFO sqlalchemy.engine.Engine COMMIT
+------------------------------ Captured log call ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:2712 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ? AND users.deleted_at IS NULL
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00191s] ('admin@techlura.com',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00024s] ('d15306bf25f04f7f94bd1b6f42493ff6',)
+INFO     sqlalchemy.engine.Engine:base.py:2718 COMMIT
+INFO     sqlalchemy.engine.Engine:base.py:2712 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ?
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00015s] ('admin@techlura.com',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.2329s ago] ('d15306bf25f04f7f94bd1b6f42493ff6',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT internship_programs.code 
+FROM internship_programs 
+WHERE internship_programs.code LIKE ?
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00015s] ('AI-2026-%',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT internship_programs.code, internship_programs.title, internship_programs.short_description, internship_programs.description, internship_programs.duration, internship_programs.category, internship_programs.mode, internship_programs.price, internship_programs.start_date, internship_programs.end_date, internship_programs.eligibility, internship_programs.skills_required, internship_programs.required_skills, internship_programs.skills_learned, internship_programs.outcome, internship_programs.learning_outcomes, internship_programs.projects_included, internship_programs.certificate_included, internship_programs.offer_letter_included, internship_programs.certificates_issued, internship_programs.maximum_seats, internship_programs.status, internship_programs.opening_date, internship_programs.closing_date, internship_programs.max_applications, internship_programs.auto_close_seats, internship_programs.allow_waitlist, internship_programs.slug, internship_programs.meta_title, internship_programs.meta_description, internship_programs.thumbnail_url, internship_programs.brochure_url, internship_programs.primary_mentor_id, internship_programs.secondary_mentor_id, internship_programs.id, internship_programs.created_at, internship_programs.updated_at, internship_programs.deleted_at, internship_programs.created_by, internship_programs.updated_by 
+FROM internship_programs 
+WHERE internship_programs.slug = ?
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00026s] ('module-test-program-173d14',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 INSERT INTO internship_programs (code, title, short_description, description, duration, category, mode, price, start_date, end_date, eligibility, skills_required, required_skills, skills_learned, outcome, learning_outcomes, projects_included, certificate_included, offer_letter_included, certificates_issued, maximum_seats, status, opening_date, closing_date, max_applications, auto_close_seats, allow_waitlist, slug, meta_title, meta_description, thumbnail_url, brochure_url, primary_mentor_id, secondary_mentor_id, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00030s] ('AI-2026-023', 'Module Test Program 173d14', None, None, None, 'AI', 'Online', 0.0, None, None, None, None, None, None, None, None, None, 1, 1, 0, 50, 'Applications Open', None, None, None, 1, 0, 'module-test-program-173d14', None, None, None, None, None, None, '86cdc8d76f4f40199adac17beaaabb4a', None, 'admin@techlura.com', 'admin@techlura.com')
+INFO     sqlalchemy.engine.Engine:base.py:1848 INSERT INTO audit_logs (action, ip_address, details, user_id, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00023s] ('CREATE_PROGRAM', None, "Program 'Module Test Program 173d14' (Code: AI-2026-023) created.", 'b6d1ba432d5c46938cb0487d36c14169', '90a04942b99042f28dcb407234a7ae9c', None, None, None)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT internship_programs.code, internship_programs.title, internship_programs.short_description, internship_programs.description, internship_programs.duration, internship_programs.category, internship_programs.mode, internship_programs.price, internship_programs.start_date, internship_programs.end_date, internship_programs.eligibility, internship_programs.skills_required, internship_programs.required_skills, internship_programs.skills_learned, internship_programs.outcome, internship_programs.learning_outcomes, internship_programs.projects_included, internship_programs.certificate_included, internship_programs.offer_letter_included, internship_programs.certificates_issued, internship_programs.maximum_seats, internship_programs.status, internship_programs.opening_date, internship_programs.closing_date, internship_programs.max_applications, internship_programs.auto_close_seats, internship_programs.allow_waitlist, internship_programs.slug, internship_programs.meta_title, internship_programs.meta_description, internship_programs.thumbnail_url, internship_programs.brochure_url, internship_programs.primary_mentor_id, internship_programs.secondary_mentor_id, internship_programs.id, internship_programs.created_at, internship_programs.updated_at, internship_programs.deleted_at, internship_programs.created_by, internship_programs.updated_by 
+FROM internship_programs 
+WHERE internship_programs.id = ? AND internship_programs.deleted_at IS NULL
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00020s] ('86cdc8d76f4f40199adac17beaaabb4a',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT program_modules.program_id AS program_modules_program_id, program_modules.module_title AS program_modules_module_title, program_modules.module_description AS program_modules_module_description, program_modules.learning_objectives AS program_modules_learning_objectives, program_modules.estimated_duration AS program_modules_estimated_duration, program_modules.module_order AS program_modules_module_order, program_modules.unlock_type AS program_modules_unlock_type, program_modules.unlock_date AS program_modules_unlock_date, program_modules.is_manually_unlocked AS program_modules_is_manually_unlocked, program_modules.prerequisite_module_id AS program_modules_prerequisite_module_id, program_modules.is_published AS program_modules_is_published, program_modules.id AS program_modules_id, program_modules.created_at AS program_modules_created_at, program_modules.updated_at AS program_modules_updated_at, program_modules.deleted_at AS program_modules_deleted_at, program_modules.created_by AS program_modules_created_by, program_modules.updated_by AS program_modules_updated_by 
+FROM program_modules 
+WHERE program_modules.program_id IN (?) ORDER BY program_modules.module_order
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00024s] ('86cdc8d76f4f40199adac17beaaabb4a',)
+INFO     sqlalchemy.engine.Engine:base.py:2718 COMMIT
+INFO     sqlalchemy.engine.Engine:base.py:2712 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ?
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.04903s ago] ('admin@techlura.com',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.2812s ago] ('d15306bf25f04f7f94bd1b6f42493ff6',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT internship_programs.code, internship_programs.title, internship_programs.short_description, internship_programs.description, internship_programs.duration, internship_programs.category, internship_programs.mode, internship_programs.price, internship_programs.start_date, internship_programs.end_date, internship_programs.eligibility, internship_programs.skills_required, internship_programs.required_skills, internship_programs.skills_learned, internship_programs.outcome, internship_programs.learning_outcomes, internship_programs.projects_included, internship_programs.certificate_included, internship_programs.offer_letter_included, internship_programs.certificates_issued, internship_programs.maximum_seats, internship_programs.status, internship_programs.opening_date, internship_programs.closing_date, internship_programs.max_applications, internship_programs.auto_close_seats, internship_programs.allow_waitlist, internship_programs.slug, internship_programs.meta_title, internship_programs.meta_description, internship_programs.thumbnail_url, internship_programs.brochure_url, internship_programs.primary_mentor_id, internship_programs.secondary_mentor_id, internship_programs.id, internship_programs.created_at, internship_programs.updated_at, internship_programs.deleted_at, internship_programs.created_by, internship_programs.updated_by 
+FROM internship_programs 
+WHERE internship_programs.id = ? AND internship_programs.deleted_at IS NULL
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00019s] ('86cdc8d76f4f40199adac17beaaabb4a',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 INSERT INTO program_modules (program_id, module_title, module_description, learning_objectives, estimated_duration, module_order, unlock_type, unlock_date, is_manually_unlocked, prerequisite_module_id, is_published, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00019s] ('86cdc8d76f4f40199adac17beaaabb4a', 'Introduction to Neural Networks', 'Foundational math and linear nodes.', None, '4 Hours', 1, 'immediate', None, 0, None, 0, '0ed5710a950c4473adc9841d0c84168a', None, 'admin@techlura.com', 'admin@techlura.com')
+INFO     sqlalchemy.engine.Engine:base.py:1848 INSERT INTO audit_logs (action, ip_address, details, user_id, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.04269s ago] ('Module Created', None, "Module 'Introduction to Neural Networks' created for program code AI-2026-023.", 'b6d1ba432d5c46938cb0487d36c14169', 'f64970ee962949caa88c8ae97a03f72d', None, None, None)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT program_modules.program_id, program_modules.module_title, program_modules.module_description, program_modules.learning_objectives, program_modules.estimated_duration, program_modules.module_order, program_modules.unlock_type, program_modules.unlock_date, program_modules.is_manually_unlocked, program_modules.prerequisite_module_id, program_modules.is_published, program_modules.id, program_modules.created_at, program_modules.updated_at, program_modules.deleted_at, program_modules.created_by, program_modules.updated_by 
+FROM program_modules 
+WHERE program_modules.id = ? AND program_modules.deleted_at IS NULL
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00044s] ('0ed5710a950c4473adc9841d0c84168a',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT module_resources.module_id AS module_resources_module_id, module_resources.resource_title AS module_resources_resource_title, module_resources.resource_description AS module_resources_resource_description, module_resources.resource_category AS module_resources_resource_category, module_resources.resource_type AS module_resources_resource_type, module_resources.storage_url AS module_resources_storage_url, module_resources.external_url AS module_resources_external_url, module_resources.display_order AS module_resources_display_order, module_resources.id AS module_resources_id, module_resources.created_at AS module_resources_created_at, module_resources.updated_at AS module_resources_updated_at, module_resources.deleted_at AS module_resources_deleted_at, module_resources.created_by AS module_resources_created_by, module_resources.updated_by AS module_resources_updated_by 
+FROM module_resources 
+WHERE module_resources.module_id IN (?) ORDER BY module_resources.display_order
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00018s] ('0ed5710a950c4473adc9841d0c84168a',)
+INFO     sqlalchemy.engine.Engine:base.py:2718 COMMIT
+INFO     sqlalchemy.engine.Engine:base.py:2712 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ?
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.07419s ago] ('admin@techlura.com',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.3062s ago] ('d15306bf25f04f7f94bd1b6f42493ff6',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT internship_programs.code, internship_programs.title, internship_programs.short_description, internship_programs.description, internship_programs.duration, internship_programs.category, internship_programs.mode, internship_programs.price, internship_programs.start_date, internship_programs.end_date, internship_programs.eligibility, internship_programs.skills_required, internship_programs.required_skills, internship_programs.skills_learned, internship_programs.outcome, internship_programs.learning_outcomes, internship_programs.projects_included, internship_programs.certificate_included, internship_programs.offer_letter_included, internship_programs.certificates_issued, internship_programs.maximum_seats, internship_programs.status, internship_programs.opening_date, internship_programs.closing_date, internship_programs.max_applications, internship_programs.auto_close_seats, internship_programs.allow_waitlist, internship_programs.slug, internship_programs.meta_title, internship_programs.meta_description, internship_programs.thumbnail_url, internship_programs.brochure_url, internship_programs.primary_mentor_id, internship_programs.secondary_mentor_id, internship_programs.id, internship_programs.created_at, internship_programs.updated_at, internship_programs.deleted_at, internship_programs.created_by, internship_programs.updated_by 
+FROM internship_programs 
+WHERE internship_programs.id = ? AND internship_programs.deleted_at IS NULL
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.02503s ago] ('86cdc8d76f4f40199adac17beaaabb4a',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 INSERT INTO program_modules (program_id, module_title, module_description, learning_objectives, estimated_duration, module_order, unlock_type, unlock_date, is_manually_unlocked, prerequisite_module_id, is_published, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.0251s ago] ('86cdc8d76f4f40199adac17beaaabb4a', 'Backpropagation', 'Chain rule and gradient descent computation.', None, '6 Hours', 2, 'sequential', None, 0, '0ed5710a950c4473adc9841d0c84168a', 0, '1143d236c523471ab63ee61c1f91972d', None, 'admin@techlura.com', 'admin@techlura.com')
+INFO     sqlalchemy.engine.Engine:base.py:1848 INSERT INTO audit_logs (action, ip_address, details, user_id, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.06788s ago] ('Module Created', None, "Module 'Backpropagation' created for program code AI-2026-023.", 'b6d1ba432d5c46938cb0487d36c14169', '274238bbc5bc495e97d28e5101abc58e', None, None, None)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT program_modules.program_id, program_modules.module_title, program_modules.module_description, program_modules.learning_objectives, program_modules.estimated_duration, program_modules.module_order, program_modules.unlock_type, program_modules.unlock_date, program_modules.is_manually_unlocked, program_modules.prerequisite_module_id, program_modules.is_published, program_modules.id, program_modules.created_at, program_modules.updated_at, program_modules.deleted_at, program_modules.created_by, program_modules.updated_by 
+FROM program_modules 
+WHERE program_modules.id = ? AND program_modules.deleted_at IS NULL
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.02462s ago] ('1143d236c523471ab63ee61c1f91972d',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT program_modules.id AS program_modules_id, program_modules.program_id AS program_modules_program_id, program_modules.module_title AS program_modules_module_title, program_modules.module_description AS program_modules_module_description, program_modules.learning_objectives AS program_modules_learning_objectives, program_modules.estimated_duration AS program_modules_estimated_duration, program_modules.module_order AS program_modules_module_order, program_modules.unlock_type AS program_modules_unlock_type, program_modules.unlock_date AS program_modules_unlock_date, program_modules.is_manually_unlocked AS program_modules_is_manually_unlocked, program_modules.prerequisite_module_id AS program_modules_prerequisite_module_id, program_modules.is_published AS program_modules_is_published, program_modules.created_at AS program_modules_created_at, program_modules.updated_at AS program_modules_updated_at, program_modules.deleted_at AS program_modules_deleted_at, program_modules.created_by AS program_modules_created_by, program_modules.updated_by AS program_modules_updated_by 
+FROM program_modules 
+WHERE program_modules.id IN (?)
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00021s] ('0ed5710a950c4473adc9841d0c84168a',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT module_resources.module_id AS module_resources_module_id, module_resources.resource_title AS module_resources_resource_title, module_resources.resource_description AS module_resources_resource_description, module_resources.resource_category AS module_resources_resource_category, module_resources.resource_type AS module_resources_resource_type, module_resources.storage_url AS module_resources_storage_url, module_resources.external_url AS module_resources_external_url, module_resources.display_order AS module_resources_display_order, module_resources.id AS module_resources_id, module_resources.created_at AS module_resources_created_at, module_resources.updated_at AS module_resources_updated_at, module_resources.deleted_at AS module_resources_deleted_at, module_resources.created_by AS module_resources_created_by, module_resources.updated_by AS module_resources_updated_by 
+FROM module_resources 
+WHERE module_resources.module_id IN (?) ORDER BY module_resources.display_order
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.02612s ago] ('1143d236c523471ab63ee61c1f91972d',)
+INFO     sqlalchemy.engine.Engine:base.py:2718 COMMIT
+INFO     sqlalchemy.engine.Engine:base.py:2712 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ?
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.09939s ago] ('admin@techlura.com',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.3316s ago] ('d15306bf25f04f7f94bd1b6f42493ff6',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT program_modules.program_id, program_modules.module_title, program_modules.module_description, program_modules.learning_objectives, program_modules.estimated_duration, program_modules.module_order, program_modules.unlock_type, program_modules.unlock_date, program_modules.is_manually_unlocked, program_modules.prerequisite_module_id, program_modules.is_published, program_modules.id, program_modules.created_at, program_modules.updated_at, program_modules.deleted_at, program_modules.created_by, program_modules.updated_by 
+FROM program_modules 
+WHERE program_modules.id = ? AND program_modules.deleted_at IS NULL
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00014s] ('0ed5710a950c4473adc9841d0c84168a',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 INSERT INTO audit_logs (action, ip_address, details, user_id, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.08961s ago] ('Module Published', None, "Module 'Introduction to Neural Networks' publication state changed.", 'b6d1ba432d5c46938cb0487d36c14169', 'cabf6488bf4b4180b4e46f7547d787d5', None, None, None)
+INFO     sqlalchemy.engine.Engine:base.py:1848 UPDATE program_modules SET is_published=?, updated_at=CURRENT_TIMESTAMP WHERE program_modules.id = ?
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00018s] (1, '0ed5710a950c4473adc9841d0c84168a')
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT program_modules.program_id, program_modules.module_title, program_modules.module_description, program_modules.learning_objectives, program_modules.estimated_duration, program_modules.module_order, program_modules.unlock_type, program_modules.unlock_date, program_modules.is_manually_unlocked, program_modules.prerequisite_module_id, program_modules.is_published, program_modules.id, program_modules.created_at, program_modules.updated_at, program_modules.deleted_at, program_modules.created_by, program_modules.updated_by 
+FROM program_modules 
+WHERE program_modules.id = ? AND program_modules.deleted_at IS NULL
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.04901s ago] ('0ed5710a950c4473adc9841d0c84168a',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT module_resources.module_id AS module_resources_module_id, module_resources.resource_title AS module_resources_resource_title, module_resources.resource_description AS module_resources_resource_description, module_resources.resource_category AS module_resources_resource_category, module_resources.resource_type AS module_resources_resource_type, module_resources.storage_url AS module_resources_storage_url, module_resources.external_url AS module_resources_external_url, module_resources.display_order AS module_resources_display_order, module_resources.id AS module_resources_id, module_resources.created_at AS module_resources_created_at, module_resources.updated_at AS module_resources_updated_at, module_resources.deleted_at AS module_resources_deleted_at, module_resources.created_by AS module_resources_created_by, module_resources.updated_by AS module_resources_updated_by 
+FROM module_resources 
+WHERE module_resources.module_id IN (?) ORDER BY module_resources.display_order
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.04746s ago] ('0ed5710a950c4473adc9841d0c84168a',)
+INFO     sqlalchemy.engine.Engine:base.py:2718 COMMIT
+INFO     sqlalchemy.engine.Engine:base.py:2712 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ?
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.1212s ago] ('admin@techlura.com',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.3539s ago] ('d15306bf25f04f7f94bd1b6f42493ff6',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT program_modules.program_id, program_modules.module_title, program_modules.module_description, program_modules.learning_objectives, program_modules.estimated_duration, program_modules.module_order, program_modules.unlock_type, program_modules.unlock_date, program_modules.is_manually_unlocked, program_modules.prerequisite_module_id, program_modules.is_published, program_modules.id, program_modules.created_at, program_modules.updated_at, program_modules.deleted_at, program_modules.created_by, program_modules.updated_by 
+FROM program_modules 
+WHERE program_modules.id = ? AND program_modules.deleted_at IS NULL
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.02178s ago] ('0ed5710a950c4473adc9841d0c84168a',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT program_modules.program_id, program_modules.module_title, program_modules.module_description, program_modules.learning_objectives, program_modules.estimated_duration, program_modules.module_order, program_modules.unlock_type, program_modules.unlock_date, program_modules.is_manually_unlocked, program_modules.prerequisite_module_id, program_modules.is_published, program_modules.id, program_modules.created_at, program_modules.updated_at, program_modules.deleted_at, program_modules.created_by, program_modules.updated_by 
+FROM program_modules 
+WHERE program_modules.id = ? AND program_modules.deleted_at IS NULL
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.02276s ago] ('1143d236c523471ab63ee61c1f91972d',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 UPDATE program_modules SET module_order=?, updated_at=CURRENT_TIMESTAMP WHERE program_modules.id = ?
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00019s] [(10, '0ed5710a950c4473adc9841d0c84168a'), (20, '1143d236c523471ab63ee61c1f91972d')]
+INFO     sqlalchemy.engine.Engine:base.py:1848 INSERT INTO audit_logs (action, ip_address, details, user_id, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.1151s ago] ('Module Reordered', None, 'Learning modules reordered.', 'b6d1ba432d5c46938cb0487d36c14169', 'e8798a87b65b4b99a8db88b36a970ce3', None, None, None)
+INFO     sqlalchemy.engine.Engine:base.py:2718 COMMIT
+INFO     sqlalchemy.engine.Engine:base.py:2712 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ?
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.1412s ago] ('admin@techlura.com',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.3735s ago] ('d15306bf25f04f7f94bd1b6f42493ff6',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT count(program_modules.id) AS count_1 
+FROM program_modules 
+WHERE program_modules.deleted_at IS NULL AND program_modules.program_id = ?
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00014s] ('86cdc8d76f4f40199adac17beaaabb4a',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT program_modules.program_id, program_modules.module_title, program_modules.module_description, program_modules.learning_objectives, program_modules.estimated_duration, program_modules.module_order, program_modules.unlock_type, program_modules.unlock_date, program_modules.is_manually_unlocked, program_modules.prerequisite_module_id, program_modules.is_published, program_modules.id, program_modules.created_at, program_modules.updated_at, program_modules.deleted_at, program_modules.created_by, program_modules.updated_by 
+FROM program_modules 
+WHERE program_modules.deleted_at IS NULL AND program_modules.program_id = ? ORDER BY program_modules.module_order ASC
+ LIMIT ? OFFSET ?
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00025s] ('86cdc8d76f4f40199adac17beaaabb4a', 20, 0)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT internship_programs.id AS internship_programs_id, internship_programs.code AS internship_programs_code, internship_programs.title AS internship_programs_title, internship_programs.short_description AS internship_programs_short_description, internship_programs.description AS internship_programs_description, internship_programs.duration AS internship_programs_duration, internship_programs.category AS internship_programs_category, internship_programs.mode AS internship_programs_mode, internship_programs.price AS internship_programs_price, internship_programs.start_date AS internship_programs_start_date, internship_programs.end_date AS internship_programs_end_date, internship_programs.eligibility AS internship_programs_eligibility, internship_programs.skills_required AS internship_programs_skills_required, internship_programs.required_skills AS internship_programs_required_skills, internship_programs.skills_learned AS internship_programs_skills_learned, internship_programs.outcome AS internship_programs_outcome, internship_programs.learning_outcomes AS internship_programs_learning_outcomes, internship_programs.projects_included AS internship_programs_projects_included, internship_programs.certificate_included AS internship_programs_certificate_included, internship_programs.offer_letter_included AS internship_programs_offer_letter_included, internship_programs.certificates_issued AS internship_programs_certificates_issued, internship_programs.maximum_seats AS internship_programs_maximum_seats, internship_programs.status AS internship_programs_status, internship_programs.opening_date AS internship_programs_opening_date, internship_programs.closing_date AS internship_programs_closing_date, internship_programs.max_applications AS internship_programs_max_applications, internship_programs.auto_close_seats AS internship_programs_auto_close_seats, internship_programs.allow_waitlist AS internship_programs_allow_waitlist, internship_programs.slug AS internship_programs_slug, internship_programs.meta_title AS internship_programs_meta_title, internship_programs.meta_description AS internship_programs_meta_description, internship_programs.thumbnail_url AS internship_programs_thumbnail_url, internship_programs.brochure_url AS internship_programs_brochure_url, internship_programs.primary_mentor_id AS internship_programs_primary_mentor_id, internship_programs.secondary_mentor_id AS internship_programs_secondary_mentor_id, internship_programs.created_at AS internship_programs_created_at, internship_programs.updated_at AS internship_programs_updated_at, internship_programs.deleted_at AS internship_programs_deleted_at, internship_programs.created_by AS internship_programs_created_by, internship_programs.updated_by AS internship_programs_updated_by 
+FROM internship_programs 
+WHERE internship_programs.id IN (?)
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00019s] ('86cdc8d76f4f40199adac17beaaabb4a',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT program_modules.id AS program_modules_id, program_modules.program_id AS program_modules_program_id, program_modules.module_title AS program_modules_module_title, program_modules.module_description AS program_modules_module_description, program_modules.learning_objectives AS program_modules_learning_objectives, program_modules.estimated_duration AS program_modules_estimated_duration, program_modules.module_order AS program_modules_module_order, program_modules.unlock_type AS program_modules_unlock_type, program_modules.unlock_date AS program_modules_unlock_date, program_modules.is_manually_unlocked AS program_modules_is_manually_unlocked, program_modules.prerequisite_module_id AS program_modules_prerequisite_module_id, program_modules.is_published AS program_modules_is_published, program_modules.created_at AS program_modules_created_at, program_modules.updated_at AS program_modules_updated_at, program_modules.deleted_at AS program_modules_deleted_at, program_modules.created_by AS program_modules_created_by, program_modules.updated_by AS program_modules_updated_by 
+FROM program_modules 
+WHERE program_modules.id IN (?)
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00016s] ('0ed5710a950c4473adc9841d0c84168a',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT module_resources.module_id AS module_resources_module_id, module_resources.resource_title AS module_resources_resource_title, module_resources.resource_description AS module_resources_resource_description, module_resources.resource_category AS module_resources_resource_category, module_resources.resource_type AS module_resources_resource_type, module_resources.storage_url AS module_resources_storage_url, module_resources.external_url AS module_resources_external_url, module_resources.display_order AS module_resources_display_order, module_resources.id AS module_resources_id, module_resources.created_at AS module_resources_created_at, module_resources.updated_at AS module_resources_updated_at, module_resources.deleted_at AS module_resources_deleted_at, module_resources.created_by AS module_resources_created_by, module_resources.updated_by AS module_resources_updated_by 
+FROM module_resources 
+WHERE module_resources.module_id IN (?, ?) ORDER BY module_resources.display_order
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00018s] ('0ed5710a950c4473adc9841d0c84168a', '1143d236c523471ab63ee61c1f91972d')
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT module_resources.id 
+FROM module_resources 
+WHERE module_resources.module_id = ? AND module_resources.deleted_at IS NULL
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00015s] ('0ed5710a950c4473adc9841d0c84168a',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT module_resources.id 
+FROM module_resources 
+WHERE module_resources.module_id = ? AND module_resources.deleted_at IS NULL
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.001514s ago] ('1143d236c523471ab63ee61c1f91972d',)
+INFO     sqlalchemy.engine.Engine:base.py:2718 COMMIT
+INFO     sqlalchemy.engine.Engine:base.py:2712 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ?
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.1651s ago] ('admin@techlura.com',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.3971s ago] ('d15306bf25f04f7f94bd1b6f42493ff6',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT program_modules.program_id, program_modules.module_title, program_modules.module_description, program_modules.learning_objectives, program_modules.estimated_duration, program_modules.module_order, program_modules.unlock_type, program_modules.unlock_date, program_modules.is_manually_unlocked, program_modules.prerequisite_module_id, program_modules.is_published, program_modules.id, program_modules.created_at, program_modules.updated_at, program_modules.deleted_at, program_modules.created_by, program_modules.updated_by 
+FROM program_modules 
+WHERE program_modules.id = ? AND program_modules.deleted_at IS NULL
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.1089s ago] ('1143d236c523471ab63ee61c1f91972d',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT program_modules.id AS program_modules_id, program_modules.program_id AS program_modules_program_id, program_modules.module_title AS program_modules_module_title, program_modules.module_description AS program_modules_module_description, program_modules.learning_objectives AS program_modules_learning_objectives, program_modules.estimated_duration AS program_modules_estimated_duration, program_modules.module_order AS program_modules_module_order, program_modules.unlock_type AS program_modules_unlock_type, program_modules.unlock_date AS program_modules_unlock_date, program_modules.is_manually_unlocked AS program_modules_is_manually_unlocked, program_modules.prerequisite_module_id AS program_modules_prerequisite_module_id, program_modules.is_published AS program_modules_is_published, program_modules.created_at AS program_modules_created_at, program_modules.updated_at AS program_modules_updated_at, program_modules.deleted_at AS program_modules_deleted_at, program_modules.created_by AS program_modules_created_by, program_modules.updated_by AS program_modules_updated_by 
+FROM program_modules 
+WHERE program_modules.id IN (?)
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.08344s ago] ('0ed5710a950c4473adc9841d0c84168a',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT module_resources.module_id AS module_resources_module_id, module_resources.resource_title AS module_resources_resource_title, module_resources.resource_description AS module_resources_resource_description, module_resources.resource_category AS module_resources_resource_category, module_resources.resource_type AS module_resources_resource_type, module_resources.storage_url AS module_resources_storage_url, module_resources.external_url AS module_resources_external_url, module_resources.display_order AS module_resources_display_order, module_resources.id AS module_resources_id, module_resources.created_at AS module_resources_created_at, module_resources.updated_at AS module_resources_updated_at, module_resources.deleted_at AS module_resources_deleted_at, module_resources.created_by AS module_resources_created_by, module_resources.updated_by AS module_resources_updated_by 
+FROM module_resources 
+WHERE module_resources.module_id IN (?) ORDER BY module_resources.display_order
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.1092s ago] ('1143d236c523471ab63ee61c1f91972d',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT program_modules.program_id, program_modules.module_title, program_modules.module_description, program_modules.learning_objectives, program_modules.estimated_duration, program_modules.module_order, program_modules.unlock_type, program_modules.unlock_date, program_modules.is_manually_unlocked, program_modules.prerequisite_module_id, program_modules.is_published, program_modules.id, program_modules.created_at, program_modules.updated_at, program_modules.deleted_at, program_modules.created_by, program_modules.updated_by 
+FROM program_modules 
+WHERE program_modules.id = ?
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00024s] ('1143d236c523471ab63ee61c1f91972d',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 UPDATE program_modules SET updated_at=CURRENT_TIMESTAMP, deleted_at=CURRENT_TIMESTAMP WHERE program_modules.id = ?
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00018s] ('1143d236c523471ab63ee61c1f91972d',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT program_modules.program_id, program_modules.module_title, program_modules.module_description, program_modules.learning_objectives, program_modules.estimated_duration, program_modules.module_order, program_modules.unlock_type, program_modules.unlock_date, program_modules.is_manually_unlocked, program_modules.prerequisite_module_id, program_modules.is_published, program_modules.id, program_modules.created_at, program_modules.updated_at, program_modules.deleted_at, program_modules.created_by, program_modules.updated_by 
+FROM program_modules 
+WHERE program_modules.id = ?
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00022s] ('1143d236c523471ab63ee61c1f91972d',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT program_modules.program_id AS program_modules_program_id, program_modules.module_title AS program_modules_module_title, program_modules.module_description AS program_modules_module_description, program_modules.learning_objectives AS program_modules_learning_objectives, program_modules.estimated_duration AS program_modules_estimated_duration, program_modules.module_order AS program_modules_module_order, program_modules.unlock_type AS program_modules_unlock_type, program_modules.unlock_date AS program_modules_unlock_date, program_modules.is_manually_unlocked AS program_modules_is_manually_unlocked, program_modules.prerequisite_module_id AS program_modules_prerequisite_module_id, program_modules.is_published AS program_modules_is_published, program_modules.id AS program_modules_id, program_modules.created_at AS program_modules_created_at, program_modules.updated_at AS program_modules_updated_at, program_modules.deleted_at AS program_modules_deleted_at, program_modules.created_by AS program_modules_created_by, program_modules.updated_by AS program_modules_updated_by 
+FROM program_modules 
+WHERE program_modules.id = ?
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00015s] ('0ed5710a950c4473adc9841d0c84168a',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT module_resources.module_id AS module_resources_module_id, module_resources.resource_title AS module_resources_resource_title, module_resources.resource_description AS module_resources_resource_description, module_resources.resource_category AS module_resources_resource_category, module_resources.resource_type AS module_resources_resource_type, module_resources.storage_url AS module_resources_storage_url, module_resources.external_url AS module_resources_external_url, module_resources.display_order AS module_resources_display_order, module_resources.id AS module_resources_id, module_resources.created_at AS module_resources_created_at, module_resources.updated_at AS module_resources_updated_at, module_resources.deleted_at AS module_resources_deleted_at, module_resources.created_by AS module_resources_created_by, module_resources.updated_by AS module_resources_updated_by 
+FROM module_resources 
+WHERE ? = module_resources.module_id ORDER BY module_resources.display_order
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00018s] ('1143d236c523471ab63ee61c1f91972d',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 INSERT INTO audit_logs (action, ip_address, details, user_id, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.1703s ago] ('Module Deleted', None, "Module 'Backpropagation' soft-deleted.", 'b6d1ba432d5c46938cb0487d36c14169', '3ccf0bb673314f009e4b650272b8c98b', None, None, None)
+INFO     sqlalchemy.engine.Engine:base.py:2718 COMMIT
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+core\config.py:5
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\core\config.py:5: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class Settings(BaseSettings):
+
+core\db\base_class.py:3
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\core\db\base_class.py:3: MovedIn20Warning: The ``declarative_base()`` function is now available as sqlalchemy.orm.declarative_base(). (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    Base = declarative_base()
+
+models\schemas.py:19
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\models\schemas.py:19: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class RoleOut(RoleBase):
+
+models\schemas.py:48
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\models\schemas.py:48: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class UserOut(UserBase):
+
+models\schemas.py:92
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\models\schemas.py:92: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ProgramOut(ProgramBase):
+
+models\schemas.py:126
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\models\schemas.py:126: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ApplicationOut(ApplicationBase):
+
+schemas\role.py:17
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\role.py:17: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class RoleOut(RoleBase):
+
+schemas\user.py:61
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\user.py:61: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class UserOut(UserBase):
+
+schemas\program.py:24
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\program.py:24: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ProgramModuleOut(ProgramModuleBase):
+
+schemas\program.py:127
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\program.py:127: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ProgramOut(ProgramBase):
+
+schemas\application.py:50
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\application.py:50: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ApplicationOut(ApplicationBase):
+
+schemas\attendance.py:21
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\attendance.py:21: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class AttendanceOut(AttendanceBase):
+
+schemas\task.py:24
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\task.py:24: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class TaskOut(TaskBase):
+
+schemas\assignment.py:24
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\assignment.py:24: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class AssignmentOut(AssignmentBase):
+
+schemas\interview.py:29
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\interview.py:29: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class InterviewOut(InterviewBase):
+
+schemas\notification.py:15
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\notification.py:15: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class NotificationOut(NotificationBase):
+
+schemas\certificate.py:19
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\certificate.py:19: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class CertificateOut(CertificateBase):
+
+schemas\audit_log.py:16
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\audit_log.py:16: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class AuditLogOut(AuditLogBase):
+
+schemas\setting.py:16
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\setting.py:16: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SettingOut(SettingBase):
+
+schemas\module.py:28
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\module.py:28: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ModuleResourceOut(ModuleResourceBase):
+
+schemas\module.py:49
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\module.py:49: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ResourceProgressOut(BaseModel):
+
+schemas\module.py:105
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\module.py:105: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class PrerequisiteModuleOut(BaseModel):
+
+schemas\module.py:113
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\module.py:113: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ProgramModuleOut(ProgramModuleBase):
+
+tests/test_modules.py::test_modules_crud_and_reordering
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\core\security.py:13: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    expire = datetime.utcnow() + timedelta(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_modules.py::test_modules_crud_and_reordering - KeyError: 'd...
+================ 1 failed, 3 deselected, 25 warnings in 1.78s =================

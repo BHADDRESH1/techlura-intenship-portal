@@ -1,0 +1,900 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.0, pluggy-1.6.0
+rootdir: C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend
+plugins: anyio-4.14.0, asyncio-1.4.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 4 items
+
+tests\test_modules.py FFFF                                               [100%]
+
+================================== FAILURES ===================================
+______________________ test_modules_crud_and_reordering _______________________
+tests\test_modules.py:71: in test_modules_crud_and_reordering
+    mod1_res = client.post("/api/v1/modules/", json=mod1_payload, headers=admin_headers)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:555: in post
+    return super().post(
+.venv\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+.venv\Lib\site-packages\starlette\testclient.py:454: in request
+    return super().request(
+.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+.venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+.venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:356: in handle_request
+    raise exc
+.venv\Lib\site-packages\starlette\testclient.py:353: in handle_request
+    portal.call(self.app, scope, receive, send)
+.venv\Lib\site-packages\anyio\from_thread.py:338: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py:401: in __get_result
+    raise self._exception
+.venv\Lib\site-packages\anyio\from_thread.py:263: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\fastapi\applications.py:1162: in __call__
+    await super().__call__(scope, receive, send)
+.venv\Lib\site-packages\starlette\applications.py:90: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+.venv\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+.venv\Lib\site-packages\starlette\middleware\cors.py:88: in __call__
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+.venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\starlette\routing.py:660: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv\Lib\site-packages\starlette\routing.py:680: in app
+    await route.handle(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:1650: in handle
+    await self.original_router.handle(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:2102: in handle
+    await included_router._handle_selected(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:1670: in _handle_selected
+    await original_route.handle(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:1218: in handle
+    await app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:143: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+.venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv\Lib\site-packages\fastapi\routing.py:129: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\fastapi\routing.py:683: in app
+    raw_response = await run_endpoint_function(
+.venv\Lib\site-packages\fastapi\routing.py:337: in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api\v1\modules.py:128: in create_module
+    module = await ProgramModuleService.create_module(
+services\program_module.py:122: in create_module
+    program = await program_repo.get(db, module_in.program_id)
+                                         ^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\pydantic\main.py:1042: in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+E   AttributeError: 'ProgramModuleCreate' object has no attribute 'program_id'
+---------------------------- Captured stdout call -----------------------------
+2026-06-19 11:27:30,105 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-06-19 11:27:30,105 INFO sqlalchemy.engine.Engine SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ? AND users.deleted_at IS NULL
+2026-06-19 11:27:30,113 INFO sqlalchemy.engine.Engine [generated in 0.00201s] ('admin@techlura.com',)
+2026-06-19 11:27:30,117 INFO sqlalchemy.engine.Engine SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+2026-06-19 11:27:30,117 INFO sqlalchemy.engine.Engine [generated in 0.00027s] ('d15306bf25f04f7f94bd1b6f42493ff6',)
+2026-06-19 11:27:30,305 INFO sqlalchemy.engine.Engine COMMIT
+2026-06-19 11:27:30,340 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-06-19 11:27:30,340 INFO sqlalchemy.engine.Engine SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ?
+2026-06-19 11:27:30,346 INFO sqlalchemy.engine.Engine [generated in 0.00020s] ('admin@techlura.com',)
+2026-06-19 11:27:30,346 INFO sqlalchemy.engine.Engine SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+2026-06-19 11:27:30,346 INFO sqlalchemy.engine.Engine [cached since 0.2309s ago] ('d15306bf25f04f7f94bd1b6f42493ff6',)
+2026-06-19 11:27:30,346 INFO sqlalchemy.engine.Engine SELECT internship_programs.code 
+FROM internship_programs 
+WHERE internship_programs.code LIKE ?
+2026-06-19 11:27:30,346 INFO sqlalchemy.engine.Engine [generated in 0.00015s] ('AI-2026-%',)
+2026-06-19 11:27:30,352 INFO sqlalchemy.engine.Engine SELECT internship_programs.code, internship_programs.title, internship_programs.short_description, internship_programs.description, internship_programs.duration, internship_programs.category, internship_programs.mode, internship_programs.price, internship_programs.start_date, internship_programs.end_date, internship_programs.eligibility, internship_programs.skills_required, internship_programs.required_skills, internship_programs.skills_learned, internship_programs.outcome, internship_programs.learning_outcomes, internship_programs.projects_included, internship_programs.certificate_included, internship_programs.offer_letter_included, internship_programs.certificates_issued, internship_programs.maximum_seats, internship_programs.status, internship_programs.opening_date, internship_programs.closing_date, internship_programs.max_applications, internship_programs.auto_close_seats, internship_programs.allow_waitlist, internship_programs.slug, internship_programs.meta_title, internship_programs.meta_description, internship_programs.thumbnail_url, internship_programs.brochure_url, internship_programs.primary_mentor_id, internship_programs.secondary_mentor_id, internship_programs.id, internship_programs.created_at, internship_programs.updated_at, internship_programs.deleted_at, internship_programs.created_by, internship_programs.updated_by 
+FROM internship_programs 
+WHERE internship_programs.slug = ?
+2026-06-19 11:27:30,352 INFO sqlalchemy.engine.Engine [generated in 0.00021s] ('module-test-program-dbcc4a',)
+2026-06-19 11:27:30,355 INFO sqlalchemy.engine.Engine INSERT INTO internship_programs (code, title, short_description, description, duration, category, mode, price, start_date, end_date, eligibility, skills_required, required_skills, skills_learned, outcome, learning_outcomes, projects_included, certificate_included, offer_letter_included, certificates_issued, maximum_seats, status, opening_date, closing_date, max_applications, auto_close_seats, allow_waitlist, slug, meta_title, meta_description, thumbnail_url, brochure_url, primary_mentor_id, secondary_mentor_id, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+2026-06-19 11:27:30,355 INFO sqlalchemy.engine.Engine [generated in 0.00030s] ('AI-2026-014', 'Module Test Program dbcc4a', None, None, None, 'AI', 'Online', 0.0, None, None, None, None, None, None, None, None, None, 1, 1, 0, 50, 'Applications Open', None, None, None, 1, 0, 'module-test-program-dbcc4a', None, None, None, None, None, None, '8f79f83cd55c46c0bb1156c06ef5db82', None, 'admin@techlura.com', 'admin@techlura.com')
+2026-06-19 11:27:30,355 INFO sqlalchemy.engine.Engine INSERT INTO audit_logs (action, ip_address, details, user_id, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+2026-06-19 11:27:30,355 INFO sqlalchemy.engine.Engine [generated in 0.00024s] ('CREATE_PROGRAM', None, "Program 'Module Test Program dbcc4a' (Code: AI-2026-014) created.", 'b6d1ba432d5c46938cb0487d36c14169', 'b7646cb2ceb84d21948f265b34932cc5', None, None, None)
+2026-06-19 11:27:30,355 INFO sqlalchemy.engine.Engine SELECT internship_programs.code, internship_programs.title, internship_programs.short_description, internship_programs.description, internship_programs.duration, internship_programs.category, internship_programs.mode, internship_programs.price, internship_programs.start_date, internship_programs.end_date, internship_programs.eligibility, internship_programs.skills_required, internship_programs.required_skills, internship_programs.skills_learned, internship_programs.outcome, internship_programs.learning_outcomes, internship_programs.projects_included, internship_programs.certificate_included, internship_programs.offer_letter_included, internship_programs.certificates_issued, internship_programs.maximum_seats, internship_programs.status, internship_programs.opening_date, internship_programs.closing_date, internship_programs.max_applications, internship_programs.auto_close_seats, internship_programs.allow_waitlist, internship_programs.slug, internship_programs.meta_title, internship_programs.meta_description, internship_programs.thumbnail_url, internship_programs.brochure_url, internship_programs.primary_mentor_id, internship_programs.secondary_mentor_id, internship_programs.id, internship_programs.created_at, internship_programs.updated_at, internship_programs.deleted_at, internship_programs.created_by, internship_programs.updated_by 
+FROM internship_programs 
+WHERE internship_programs.id = ? AND internship_programs.deleted_at IS NULL
+2026-06-19 11:27:30,355 INFO sqlalchemy.engine.Engine [generated in 0.00020s] ('8f79f83cd55c46c0bb1156c06ef5db82',)
+2026-06-19 11:27:30,368 INFO sqlalchemy.engine.Engine SELECT program_modules.program_id AS program_modules_program_id, program_modules.module_title AS program_modules_module_title, program_modules.module_description AS program_modules_module_description, program_modules.learning_objectives AS program_modules_learning_objectives, program_modules.estimated_duration AS program_modules_estimated_duration, program_modules.module_order AS program_modules_module_order, program_modules.unlock_type AS program_modules_unlock_type, program_modules.unlock_date AS program_modules_unlock_date, program_modules.is_manually_unlocked AS program_modules_is_manually_unlocked, program_modules.prerequisite_module_id AS program_modules_prerequisite_module_id, program_modules.is_published AS program_modules_is_published, program_modules.id AS program_modules_id, program_modules.created_at AS program_modules_created_at, program_modules.updated_at AS program_modules_updated_at, program_modules.deleted_at AS program_modules_deleted_at, program_modules.created_by AS program_modules_created_by, program_modules.updated_by AS program_modules_updated_by 
+FROM program_modules 
+WHERE program_modules.program_id IN (?) ORDER BY program_modules.module_order
+2026-06-19 11:27:30,368 INFO sqlalchemy.engine.Engine [generated in 0.00038s] ('8f79f83cd55c46c0bb1156c06ef5db82',)
+2026-06-19 11:27:30,368 INFO sqlalchemy.engine.Engine COMMIT
+2026-06-19 11:27:30,395 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-06-19 11:27:30,396 INFO sqlalchemy.engine.Engine SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ?
+2026-06-19 11:27:30,396 INFO sqlalchemy.engine.Engine [cached since 0.0504s ago] ('admin@techlura.com',)
+2026-06-19 11:27:30,397 INFO sqlalchemy.engine.Engine SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+2026-06-19 11:27:30,397 INFO sqlalchemy.engine.Engine [cached since 0.2808s ago] ('d15306bf25f04f7f94bd1b6f42493ff6',)
+2026-06-19 11:27:30,397 INFO sqlalchemy.engine.Engine ROLLBACK
+------------------------------ Captured log call ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:2712 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ? AND users.deleted_at IS NULL
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00201s] ('admin@techlura.com',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00027s] ('d15306bf25f04f7f94bd1b6f42493ff6',)
+INFO     sqlalchemy.engine.Engine:base.py:2718 COMMIT
+INFO     sqlalchemy.engine.Engine:base.py:2712 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ?
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00020s] ('admin@techlura.com',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.2309s ago] ('d15306bf25f04f7f94bd1b6f42493ff6',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT internship_programs.code 
+FROM internship_programs 
+WHERE internship_programs.code LIKE ?
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00015s] ('AI-2026-%',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT internship_programs.code, internship_programs.title, internship_programs.short_description, internship_programs.description, internship_programs.duration, internship_programs.category, internship_programs.mode, internship_programs.price, internship_programs.start_date, internship_programs.end_date, internship_programs.eligibility, internship_programs.skills_required, internship_programs.required_skills, internship_programs.skills_learned, internship_programs.outcome, internship_programs.learning_outcomes, internship_programs.projects_included, internship_programs.certificate_included, internship_programs.offer_letter_included, internship_programs.certificates_issued, internship_programs.maximum_seats, internship_programs.status, internship_programs.opening_date, internship_programs.closing_date, internship_programs.max_applications, internship_programs.auto_close_seats, internship_programs.allow_waitlist, internship_programs.slug, internship_programs.meta_title, internship_programs.meta_description, internship_programs.thumbnail_url, internship_programs.brochure_url, internship_programs.primary_mentor_id, internship_programs.secondary_mentor_id, internship_programs.id, internship_programs.created_at, internship_programs.updated_at, internship_programs.deleted_at, internship_programs.created_by, internship_programs.updated_by 
+FROM internship_programs 
+WHERE internship_programs.slug = ?
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00021s] ('module-test-program-dbcc4a',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 INSERT INTO internship_programs (code, title, short_description, description, duration, category, mode, price, start_date, end_date, eligibility, skills_required, required_skills, skills_learned, outcome, learning_outcomes, projects_included, certificate_included, offer_letter_included, certificates_issued, maximum_seats, status, opening_date, closing_date, max_applications, auto_close_seats, allow_waitlist, slug, meta_title, meta_description, thumbnail_url, brochure_url, primary_mentor_id, secondary_mentor_id, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00030s] ('AI-2026-014', 'Module Test Program dbcc4a', None, None, None, 'AI', 'Online', 0.0, None, None, None, None, None, None, None, None, None, 1, 1, 0, 50, 'Applications Open', None, None, None, 1, 0, 'module-test-program-dbcc4a', None, None, None, None, None, None, '8f79f83cd55c46c0bb1156c06ef5db82', None, 'admin@techlura.com', 'admin@techlura.com')
+INFO     sqlalchemy.engine.Engine:base.py:1848 INSERT INTO audit_logs (action, ip_address, details, user_id, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00024s] ('CREATE_PROGRAM', None, "Program 'Module Test Program dbcc4a' (Code: AI-2026-014) created.", 'b6d1ba432d5c46938cb0487d36c14169', 'b7646cb2ceb84d21948f265b34932cc5', None, None, None)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT internship_programs.code, internship_programs.title, internship_programs.short_description, internship_programs.description, internship_programs.duration, internship_programs.category, internship_programs.mode, internship_programs.price, internship_programs.start_date, internship_programs.end_date, internship_programs.eligibility, internship_programs.skills_required, internship_programs.required_skills, internship_programs.skills_learned, internship_programs.outcome, internship_programs.learning_outcomes, internship_programs.projects_included, internship_programs.certificate_included, internship_programs.offer_letter_included, internship_programs.certificates_issued, internship_programs.maximum_seats, internship_programs.status, internship_programs.opening_date, internship_programs.closing_date, internship_programs.max_applications, internship_programs.auto_close_seats, internship_programs.allow_waitlist, internship_programs.slug, internship_programs.meta_title, internship_programs.meta_description, internship_programs.thumbnail_url, internship_programs.brochure_url, internship_programs.primary_mentor_id, internship_programs.secondary_mentor_id, internship_programs.id, internship_programs.created_at, internship_programs.updated_at, internship_programs.deleted_at, internship_programs.created_by, internship_programs.updated_by 
+FROM internship_programs 
+WHERE internship_programs.id = ? AND internship_programs.deleted_at IS NULL
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00020s] ('8f79f83cd55c46c0bb1156c06ef5db82',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT program_modules.program_id AS program_modules_program_id, program_modules.module_title AS program_modules_module_title, program_modules.module_description AS program_modules_module_description, program_modules.learning_objectives AS program_modules_learning_objectives, program_modules.estimated_duration AS program_modules_estimated_duration, program_modules.module_order AS program_modules_module_order, program_modules.unlock_type AS program_modules_unlock_type, program_modules.unlock_date AS program_modules_unlock_date, program_modules.is_manually_unlocked AS program_modules_is_manually_unlocked, program_modules.prerequisite_module_id AS program_modules_prerequisite_module_id, program_modules.is_published AS program_modules_is_published, program_modules.id AS program_modules_id, program_modules.created_at AS program_modules_created_at, program_modules.updated_at AS program_modules_updated_at, program_modules.deleted_at AS program_modules_deleted_at, program_modules.created_by AS program_modules_created_by, program_modules.updated_by AS program_modules_updated_by 
+FROM program_modules 
+WHERE program_modules.program_id IN (?) ORDER BY program_modules.module_order
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00038s] ('8f79f83cd55c46c0bb1156c06ef5db82',)
+INFO     sqlalchemy.engine.Engine:base.py:2718 COMMIT
+INFO     sqlalchemy.engine.Engine:base.py:2712 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ?
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.0504s ago] ('admin@techlura.com',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.2808s ago] ('d15306bf25f04f7f94bd1b6f42493ff6',)
+INFO     sqlalchemy.engine.Engine:base.py:2715 ROLLBACK
+ERROR    fastapi:exceptions.py:69 Unhandled server error: 'ProgramModuleCreate' object has no attribute 'program_id'
+Traceback (most recent call last):
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 88, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\starlette\routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\starlette\routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\fastapi\routing.py", line 1650, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\fastapi\routing.py", line 2102, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\fastapi\routing.py", line 1670, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\fastapi\routing.py", line 1218, in handle
+    await app(scope, receive, send)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\fastapi\routing.py", line 143, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\fastapi\routing.py", line 129, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\fastapi\routing.py", line 683, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\fastapi\routing.py", line 337, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\api\v1\modules.py", line 128, in create_module
+    module = await ProgramModuleService.create_module(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\services\program_module.py", line 122, in create_module
+    program = await program_repo.get(db, module_in.program_id)
+                                         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\pydantic\main.py", line 1042, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'ProgramModuleCreate' object has no attribute 'program_id'
+____________________ test_resources_and_progress_tracking _____________________
+tests\test_modules.py:140: in test_resources_and_progress_tracking
+    res_user = await db.execute(select(User).where(User.email == "intern@techlura.com"))
+                                ^^^^^^
+E   NameError: name 'select' is not defined. Did you forget to import 'select'
+---------------------------- Captured stdout call -----------------------------
+2026-06-19 11:27:30,896 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-06-19 11:27:30,896 INFO sqlalchemy.engine.Engine SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ? AND users.deleted_at IS NULL
+2026-06-19 11:27:30,896 INFO sqlalchemy.engine.Engine [cached since 0.787s ago] ('intern@techlura.com',)
+2026-06-19 11:27:30,899 INFO sqlalchemy.engine.Engine SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+2026-06-19 11:27:30,899 INFO sqlalchemy.engine.Engine [cached since 0.783s ago] ('b9ca1a4222b7403dbb9fa94b52b319d3',)
+2026-06-19 11:27:31,091 INFO sqlalchemy.engine.Engine COMMIT
+2026-06-19 11:27:31,101 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-06-19 11:27:31,101 INFO sqlalchemy.engine.Engine SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ?
+2026-06-19 11:27:31,101 INFO sqlalchemy.engine.Engine [cached since 0.7574s ago] ('admin@techlura.com',)
+2026-06-19 11:27:31,101 INFO sqlalchemy.engine.Engine SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+2026-06-19 11:27:31,101 INFO sqlalchemy.engine.Engine [cached since 0.988s ago] ('d15306bf25f04f7f94bd1b6f42493ff6',)
+2026-06-19 11:27:31,106 INFO sqlalchemy.engine.Engine SELECT internship_programs.code 
+FROM internship_programs 
+WHERE internship_programs.code LIKE ?
+2026-06-19 11:27:31,106 INFO sqlalchemy.engine.Engine [cached since 0.7574s ago] ('WEB-2026-%',)
+2026-06-19 11:27:31,106 INFO sqlalchemy.engine.Engine SELECT internship_programs.code, internship_programs.title, internship_programs.short_description, internship_programs.description, internship_programs.duration, internship_programs.category, internship_programs.mode, internship_programs.price, internship_programs.start_date, internship_programs.end_date, internship_programs.eligibility, internship_programs.skills_required, internship_programs.required_skills, internship_programs.skills_learned, internship_programs.outcome, internship_programs.learning_outcomes, internship_programs.projects_included, internship_programs.certificate_included, internship_programs.offer_letter_included, internship_programs.certificates_issued, internship_programs.maximum_seats, internship_programs.status, internship_programs.opening_date, internship_programs.closing_date, internship_programs.max_applications, internship_programs.auto_close_seats, internship_programs.allow_waitlist, internship_programs.slug, internship_programs.meta_title, internship_programs.meta_description, internship_programs.thumbnail_url, internship_programs.brochure_url, internship_programs.primary_mentor_id, internship_programs.secondary_mentor_id, internship_programs.id, internship_programs.created_at, internship_programs.updated_at, internship_programs.deleted_at, internship_programs.created_by, internship_programs.updated_by 
+FROM internship_programs 
+WHERE internship_programs.slug = ?
+2026-06-19 11:27:31,106 INFO sqlalchemy.engine.Engine [cached since 0.756s ago] ('enrolled-track-654df8',)
+2026-06-19 11:27:31,106 INFO sqlalchemy.engine.Engine INSERT INTO internship_programs (code, title, short_description, description, duration, category, mode, price, start_date, end_date, eligibility, skills_required, required_skills, skills_learned, outcome, learning_outcomes, projects_included, certificate_included, offer_letter_included, certificates_issued, maximum_seats, status, opening_date, closing_date, max_applications, auto_close_seats, allow_waitlist, slug, meta_title, meta_description, thumbnail_url, brochure_url, primary_mentor_id, secondary_mentor_id, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+2026-06-19 11:27:31,106 INFO sqlalchemy.engine.Engine [cached since 0.753s ago] ('WEB-2026-015', 'Enrolled Track 654df8', None, None, None, 'Web Development', 'Online', 0.0, None, None, None, None, None, None, None, None, None, 1, 1, 0, 50, 'Applications Open', None, None, None, 1, 0, 'enrolled-track-654df8', None, None, None, None, None, None, 'e5c19a5f2c4041fd8a134213eddf20c4', None, 'admin@techlura.com', 'admin@techlura.com')
+2026-06-19 11:27:31,111 INFO sqlalchemy.engine.Engine INSERT INTO audit_logs (action, ip_address, details, user_id, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+2026-06-19 11:27:31,111 INFO sqlalchemy.engine.Engine [cached since 0.7516s ago] ('CREATE_PROGRAM', None, "Program 'Enrolled Track 654df8' (Code: WEB-2026-015) created.", 'b6d1ba432d5c46938cb0487d36c14169', '764cf642df4f4f6c94c5f8ed58253054', None, None, None)
+2026-06-19 11:27:31,111 INFO sqlalchemy.engine.Engine SELECT internship_programs.code, internship_programs.title, internship_programs.short_description, internship_programs.description, internship_programs.duration, internship_programs.category, internship_programs.mode, internship_programs.price, internship_programs.start_date, internship_programs.end_date, internship_programs.eligibility, internship_programs.skills_required, internship_programs.required_skills, internship_programs.skills_learned, internship_programs.outcome, internship_programs.learning_outcomes, internship_programs.projects_included, internship_programs.certificate_included, internship_programs.offer_letter_included, internship_programs.certificates_issued, internship_programs.maximum_seats, internship_programs.status, internship_programs.opening_date, internship_programs.closing_date, internship_programs.max_applications, internship_programs.auto_close_seats, internship_programs.allow_waitlist, internship_programs.slug, internship_programs.meta_title, internship_programs.meta_description, internship_programs.thumbnail_url, internship_programs.brochure_url, internship_programs.primary_mentor_id, internship_programs.secondary_mentor_id, internship_programs.id, internship_programs.created_at, internship_programs.updated_at, internship_programs.deleted_at, internship_programs.created_by, internship_programs.updated_by 
+FROM internship_programs 
+WHERE internship_programs.id = ? AND internship_programs.deleted_at IS NULL
+2026-06-19 11:27:31,111 INFO sqlalchemy.engine.Engine [cached since 0.7498s ago] ('e5c19a5f2c4041fd8a134213eddf20c4',)
+2026-06-19 11:27:31,111 INFO sqlalchemy.engine.Engine SELECT program_modules.program_id AS program_modules_program_id, program_modules.module_title AS program_modules_module_title, program_modules.module_description AS program_modules_module_description, program_modules.learning_objectives AS program_modules_learning_objectives, program_modules.estimated_duration AS program_modules_estimated_duration, program_modules.module_order AS program_modules_module_order, program_modules.unlock_type AS program_modules_unlock_type, program_modules.unlock_date AS program_modules_unlock_date, program_modules.is_manually_unlocked AS program_modules_is_manually_unlocked, program_modules.prerequisite_module_id AS program_modules_prerequisite_module_id, program_modules.is_published AS program_modules_is_published, program_modules.id AS program_modules_id, program_modules.created_at AS program_modules_created_at, program_modules.updated_at AS program_modules_updated_at, program_modules.deleted_at AS program_modules_deleted_at, program_modules.created_by AS program_modules_created_by, program_modules.updated_by AS program_modules_updated_by 
+FROM program_modules 
+WHERE program_modules.program_id IN (?) ORDER BY program_modules.module_order
+2026-06-19 11:27:31,111 INFO sqlalchemy.engine.Engine [cached since 0.7485s ago] ('e5c19a5f2c4041fd8a134213eddf20c4',)
+2026-06-19 11:27:31,111 INFO sqlalchemy.engine.Engine COMMIT
+------------------------------ Captured log call ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:2712 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ? AND users.deleted_at IS NULL
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.787s ago] ('intern@techlura.com',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.783s ago] ('b9ca1a4222b7403dbb9fa94b52b319d3',)
+INFO     sqlalchemy.engine.Engine:base.py:2718 COMMIT
+INFO     sqlalchemy.engine.Engine:base.py:2712 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ?
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.7574s ago] ('admin@techlura.com',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.988s ago] ('d15306bf25f04f7f94bd1b6f42493ff6',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT internship_programs.code 
+FROM internship_programs 
+WHERE internship_programs.code LIKE ?
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.7574s ago] ('WEB-2026-%',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT internship_programs.code, internship_programs.title, internship_programs.short_description, internship_programs.description, internship_programs.duration, internship_programs.category, internship_programs.mode, internship_programs.price, internship_programs.start_date, internship_programs.end_date, internship_programs.eligibility, internship_programs.skills_required, internship_programs.required_skills, internship_programs.skills_learned, internship_programs.outcome, internship_programs.learning_outcomes, internship_programs.projects_included, internship_programs.certificate_included, internship_programs.offer_letter_included, internship_programs.certificates_issued, internship_programs.maximum_seats, internship_programs.status, internship_programs.opening_date, internship_programs.closing_date, internship_programs.max_applications, internship_programs.auto_close_seats, internship_programs.allow_waitlist, internship_programs.slug, internship_programs.meta_title, internship_programs.meta_description, internship_programs.thumbnail_url, internship_programs.brochure_url, internship_programs.primary_mentor_id, internship_programs.secondary_mentor_id, internship_programs.id, internship_programs.created_at, internship_programs.updated_at, internship_programs.deleted_at, internship_programs.created_by, internship_programs.updated_by 
+FROM internship_programs 
+WHERE internship_programs.slug = ?
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.756s ago] ('enrolled-track-654df8',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 INSERT INTO internship_programs (code, title, short_description, description, duration, category, mode, price, start_date, end_date, eligibility, skills_required, required_skills, skills_learned, outcome, learning_outcomes, projects_included, certificate_included, offer_letter_included, certificates_issued, maximum_seats, status, opening_date, closing_date, max_applications, auto_close_seats, allow_waitlist, slug, meta_title, meta_description, thumbnail_url, brochure_url, primary_mentor_id, secondary_mentor_id, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.753s ago] ('WEB-2026-015', 'Enrolled Track 654df8', None, None, None, 'Web Development', 'Online', 0.0, None, None, None, None, None, None, None, None, None, 1, 1, 0, 50, 'Applications Open', None, None, None, 1, 0, 'enrolled-track-654df8', None, None, None, None, None, None, 'e5c19a5f2c4041fd8a134213eddf20c4', None, 'admin@techlura.com', 'admin@techlura.com')
+INFO     sqlalchemy.engine.Engine:base.py:1848 INSERT INTO audit_logs (action, ip_address, details, user_id, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.7516s ago] ('CREATE_PROGRAM', None, "Program 'Enrolled Track 654df8' (Code: WEB-2026-015) created.", 'b6d1ba432d5c46938cb0487d36c14169', '764cf642df4f4f6c94c5f8ed58253054', None, None, None)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT internship_programs.code, internship_programs.title, internship_programs.short_description, internship_programs.description, internship_programs.duration, internship_programs.category, internship_programs.mode, internship_programs.price, internship_programs.start_date, internship_programs.end_date, internship_programs.eligibility, internship_programs.skills_required, internship_programs.required_skills, internship_programs.skills_learned, internship_programs.outcome, internship_programs.learning_outcomes, internship_programs.projects_included, internship_programs.certificate_included, internship_programs.offer_letter_included, internship_programs.certificates_issued, internship_programs.maximum_seats, internship_programs.status, internship_programs.opening_date, internship_programs.closing_date, internship_programs.max_applications, internship_programs.auto_close_seats, internship_programs.allow_waitlist, internship_programs.slug, internship_programs.meta_title, internship_programs.meta_description, internship_programs.thumbnail_url, internship_programs.brochure_url, internship_programs.primary_mentor_id, internship_programs.secondary_mentor_id, internship_programs.id, internship_programs.created_at, internship_programs.updated_at, internship_programs.deleted_at, internship_programs.created_by, internship_programs.updated_by 
+FROM internship_programs 
+WHERE internship_programs.id = ? AND internship_programs.deleted_at IS NULL
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.7498s ago] ('e5c19a5f2c4041fd8a134213eddf20c4',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT program_modules.program_id AS program_modules_program_id, program_modules.module_title AS program_modules_module_title, program_modules.module_description AS program_modules_module_description, program_modules.learning_objectives AS program_modules_learning_objectives, program_modules.estimated_duration AS program_modules_estimated_duration, program_modules.module_order AS program_modules_module_order, program_modules.unlock_type AS program_modules_unlock_type, program_modules.unlock_date AS program_modules_unlock_date, program_modules.is_manually_unlocked AS program_modules_is_manually_unlocked, program_modules.prerequisite_module_id AS program_modules_prerequisite_module_id, program_modules.is_published AS program_modules_is_published, program_modules.id AS program_modules_id, program_modules.created_at AS program_modules_created_at, program_modules.updated_at AS program_modules_updated_at, program_modules.deleted_at AS program_modules_deleted_at, program_modules.created_by AS program_modules_created_by, program_modules.updated_by AS program_modules_updated_by 
+FROM program_modules 
+WHERE program_modules.program_id IN (?) ORDER BY program_modules.module_order
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.7485s ago] ('e5c19a5f2c4041fd8a134213eddf20c4',)
+INFO     sqlalchemy.engine.Engine:base.py:2718 COMMIT
+____________________ test_unlock_logic_date_and_sequential ____________________
+tests\test_modules.py:254: in test_unlock_logic_date_and_sequential
+    mod_date_res = client.post("/api/v1/modules/", json=mod_date_payload, headers=admin_headers)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:555: in post
+    return super().post(
+.venv\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+.venv\Lib\site-packages\starlette\testclient.py:454: in request
+    return super().request(
+.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+.venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+.venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:356: in handle_request
+    raise exc
+.venv\Lib\site-packages\starlette\testclient.py:353: in handle_request
+    portal.call(self.app, scope, receive, send)
+.venv\Lib\site-packages\anyio\from_thread.py:338: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py:401: in __get_result
+    raise self._exception
+.venv\Lib\site-packages\anyio\from_thread.py:263: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\fastapi\applications.py:1162: in __call__
+    await super().__call__(scope, receive, send)
+.venv\Lib\site-packages\starlette\applications.py:90: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+.venv\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+.venv\Lib\site-packages\starlette\middleware\cors.py:88: in __call__
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+.venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\starlette\routing.py:660: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv\Lib\site-packages\starlette\routing.py:680: in app
+    await route.handle(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:1650: in handle
+    await self.original_router.handle(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:2102: in handle
+    await included_router._handle_selected(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:1670: in _handle_selected
+    await original_route.handle(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:1218: in handle
+    await app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:143: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+.venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv\Lib\site-packages\fastapi\routing.py:129: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\fastapi\routing.py:683: in app
+    raw_response = await run_endpoint_function(
+.venv\Lib\site-packages\fastapi\routing.py:337: in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api\v1\modules.py:128: in create_module
+    module = await ProgramModuleService.create_module(
+services\program_module.py:122: in create_module
+    program = await program_repo.get(db, module_in.program_id)
+                                         ^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\pydantic\main.py:1042: in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+E   AttributeError: 'ProgramModuleCreate' object has no attribute 'program_id'
+---------------------------- Captured stdout call -----------------------------
+2026-06-19 11:27:31,133 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-06-19 11:27:31,137 INFO sqlalchemy.engine.Engine SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ?
+2026-06-19 11:27:31,137 INFO sqlalchemy.engine.Engine [cached since 0.7913s ago] ('admin@techlura.com',)
+2026-06-19 11:27:31,138 INFO sqlalchemy.engine.Engine SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+2026-06-19 11:27:31,138 INFO sqlalchemy.engine.Engine [cached since 1.023s ago] ('d15306bf25f04f7f94bd1b6f42493ff6',)
+2026-06-19 11:27:31,140 INFO sqlalchemy.engine.Engine SELECT internship_programs.code 
+FROM internship_programs 
+WHERE internship_programs.code LIKE ?
+2026-06-19 11:27:31,140 INFO sqlalchemy.engine.Engine [cached since 0.7922s ago] ('PY-2026-%',)
+2026-06-19 11:27:31,140 INFO sqlalchemy.engine.Engine SELECT internship_programs.code, internship_programs.title, internship_programs.short_description, internship_programs.description, internship_programs.duration, internship_programs.category, internship_programs.mode, internship_programs.price, internship_programs.start_date, internship_programs.end_date, internship_programs.eligibility, internship_programs.skills_required, internship_programs.required_skills, internship_programs.skills_learned, internship_programs.outcome, internship_programs.learning_outcomes, internship_programs.projects_included, internship_programs.certificate_included, internship_programs.offer_letter_included, internship_programs.certificates_issued, internship_programs.maximum_seats, internship_programs.status, internship_programs.opening_date, internship_programs.closing_date, internship_programs.max_applications, internship_programs.auto_close_seats, internship_programs.allow_waitlist, internship_programs.slug, internship_programs.meta_title, internship_programs.meta_description, internship_programs.thumbnail_url, internship_programs.brochure_url, internship_programs.primary_mentor_id, internship_programs.secondary_mentor_id, internship_programs.id, internship_programs.created_at, internship_programs.updated_at, internship_programs.deleted_at, internship_programs.created_by, internship_programs.updated_by 
+FROM internship_programs 
+WHERE internship_programs.slug = ?
+2026-06-19 11:27:31,140 INFO sqlalchemy.engine.Engine [cached since 0.7905s ago] ('unlock-lock-track-ddb0c9',)
+2026-06-19 11:27:31,140 INFO sqlalchemy.engine.Engine INSERT INTO internship_programs (code, title, short_description, description, duration, category, mode, price, start_date, end_date, eligibility, skills_required, required_skills, skills_learned, outcome, learning_outcomes, projects_included, certificate_included, offer_letter_included, certificates_issued, maximum_seats, status, opening_date, closing_date, max_applications, auto_close_seats, allow_waitlist, slug, meta_title, meta_description, thumbnail_url, brochure_url, primary_mentor_id, secondary_mentor_id, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+2026-06-19 11:27:31,140 INFO sqlalchemy.engine.Engine [cached since 0.7873s ago] ('PY-2026-006', 'Unlock Lock Track ddb0c9', None, None, None, 'Python', 'Online', 0.0, None, None, None, None, None, None, None, None, None, 1, 1, 0, 50, 'Applications Open', None, None, None, 1, 0, 'unlock-lock-track-ddb0c9', None, None, None, None, None, None, 'a2bfeeb294e0417dbbe94cc9954d258d', None, 'admin@techlura.com', 'admin@techlura.com')
+2026-06-19 11:27:31,140 INFO sqlalchemy.engine.Engine INSERT INTO audit_logs (action, ip_address, details, user_id, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+2026-06-19 11:27:31,140 INFO sqlalchemy.engine.Engine [cached since 0.785s ago] ('CREATE_PROGRAM', None, "Program 'Unlock Lock Track ddb0c9' (Code: PY-2026-006) created.", 'b6d1ba432d5c46938cb0487d36c14169', 'fe7c0937a332411592b21a35f32a62fd', None, None, None)
+2026-06-19 11:27:31,140 INFO sqlalchemy.engine.Engine SELECT internship_programs.code, internship_programs.title, internship_programs.short_description, internship_programs.description, internship_programs.duration, internship_programs.category, internship_programs.mode, internship_programs.price, internship_programs.start_date, internship_programs.end_date, internship_programs.eligibility, internship_programs.skills_required, internship_programs.required_skills, internship_programs.skills_learned, internship_programs.outcome, internship_programs.learning_outcomes, internship_programs.projects_included, internship_programs.certificate_included, internship_programs.offer_letter_included, internship_programs.certificates_issued, internship_programs.maximum_seats, internship_programs.status, internship_programs.opening_date, internship_programs.closing_date, internship_programs.max_applications, internship_programs.auto_close_seats, internship_programs.allow_waitlist, internship_programs.slug, internship_programs.meta_title, internship_programs.meta_description, internship_programs.thumbnail_url, internship_programs.brochure_url, internship_programs.primary_mentor_id, internship_programs.secondary_mentor_id, internship_programs.id, internship_programs.created_at, internship_programs.updated_at, internship_programs.deleted_at, internship_programs.created_by, internship_programs.updated_by 
+FROM internship_programs 
+WHERE internship_programs.id = ? AND internship_programs.deleted_at IS NULL
+2026-06-19 11:27:31,140 INFO sqlalchemy.engine.Engine [cached since 0.7826s ago] ('a2bfeeb294e0417dbbe94cc9954d258d',)
+2026-06-19 11:27:31,140 INFO sqlalchemy.engine.Engine SELECT program_modules.program_id AS program_modules_program_id, program_modules.module_title AS program_modules_module_title, program_modules.module_description AS program_modules_module_description, program_modules.learning_objectives AS program_modules_learning_objectives, program_modules.estimated_duration AS program_modules_estimated_duration, program_modules.module_order AS program_modules_module_order, program_modules.unlock_type AS program_modules_unlock_type, program_modules.unlock_date AS program_modules_unlock_date, program_modules.is_manually_unlocked AS program_modules_is_manually_unlocked, program_modules.prerequisite_module_id AS program_modules_prerequisite_module_id, program_modules.is_published AS program_modules_is_published, program_modules.id AS program_modules_id, program_modules.created_at AS program_modules_created_at, program_modules.updated_at AS program_modules_updated_at, program_modules.deleted_at AS program_modules_deleted_at, program_modules.created_by AS program_modules_created_by, program_modules.updated_by AS program_modules_updated_by 
+FROM program_modules 
+WHERE program_modules.program_id IN (?) ORDER BY program_modules.module_order
+2026-06-19 11:27:31,140 INFO sqlalchemy.engine.Engine [cached since 0.7808s ago] ('a2bfeeb294e0417dbbe94cc9954d258d',)
+2026-06-19 11:27:31,149 INFO sqlalchemy.engine.Engine COMMIT
+2026-06-19 11:27:31,153 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-06-19 11:27:31,153 INFO sqlalchemy.engine.Engine INSERT INTO applications (full_name, email, phone, college, branch, year, resume_url, linkedin_url, github_url, portfolio_url, skills, experience, preferred_duration, why_join, declaration, program_id, status, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+2026-06-19 11:27:31,153 INFO sqlalchemy.engine.Engine [generated in 0.00023s] ('Bob Intern', 'intern@techlura.com', None, None, None, None, None, None, None, None, None, None, None, None, 1, 'a2bfeeb294e0417dbbe94cc9954d258d', 'Joined', '8cdd60a92315447a8b8dc75369c73171', None, None, None)
+2026-06-19 11:27:31,153 INFO sqlalchemy.engine.Engine COMMIT
+2026-06-19 11:27:31,165 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-06-19 11:27:31,165 INFO sqlalchemy.engine.Engine SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ?
+2026-06-19 11:27:31,165 INFO sqlalchemy.engine.Engine [cached since 0.8216s ago] ('admin@techlura.com',)
+2026-06-19 11:27:31,165 INFO sqlalchemy.engine.Engine SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+2026-06-19 11:27:31,165 INFO sqlalchemy.engine.Engine [cached since 1.052s ago] ('d15306bf25f04f7f94bd1b6f42493ff6',)
+2026-06-19 11:27:31,165 INFO sqlalchemy.engine.Engine ROLLBACK
+------------------------------ Captured log call ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:2712 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ?
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.7913s ago] ('admin@techlura.com',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 1.023s ago] ('d15306bf25f04f7f94bd1b6f42493ff6',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT internship_programs.code 
+FROM internship_programs 
+WHERE internship_programs.code LIKE ?
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.7922s ago] ('PY-2026-%',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT internship_programs.code, internship_programs.title, internship_programs.short_description, internship_programs.description, internship_programs.duration, internship_programs.category, internship_programs.mode, internship_programs.price, internship_programs.start_date, internship_programs.end_date, internship_programs.eligibility, internship_programs.skills_required, internship_programs.required_skills, internship_programs.skills_learned, internship_programs.outcome, internship_programs.learning_outcomes, internship_programs.projects_included, internship_programs.certificate_included, internship_programs.offer_letter_included, internship_programs.certificates_issued, internship_programs.maximum_seats, internship_programs.status, internship_programs.opening_date, internship_programs.closing_date, internship_programs.max_applications, internship_programs.auto_close_seats, internship_programs.allow_waitlist, internship_programs.slug, internship_programs.meta_title, internship_programs.meta_description, internship_programs.thumbnail_url, internship_programs.brochure_url, internship_programs.primary_mentor_id, internship_programs.secondary_mentor_id, internship_programs.id, internship_programs.created_at, internship_programs.updated_at, internship_programs.deleted_at, internship_programs.created_by, internship_programs.updated_by 
+FROM internship_programs 
+WHERE internship_programs.slug = ?
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.7905s ago] ('unlock-lock-track-ddb0c9',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 INSERT INTO internship_programs (code, title, short_description, description, duration, category, mode, price, start_date, end_date, eligibility, skills_required, required_skills, skills_learned, outcome, learning_outcomes, projects_included, certificate_included, offer_letter_included, certificates_issued, maximum_seats, status, opening_date, closing_date, max_applications, auto_close_seats, allow_waitlist, slug, meta_title, meta_description, thumbnail_url, brochure_url, primary_mentor_id, secondary_mentor_id, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.7873s ago] ('PY-2026-006', 'Unlock Lock Track ddb0c9', None, None, None, 'Python', 'Online', 0.0, None, None, None, None, None, None, None, None, None, 1, 1, 0, 50, 'Applications Open', None, None, None, 1, 0, 'unlock-lock-track-ddb0c9', None, None, None, None, None, None, 'a2bfeeb294e0417dbbe94cc9954d258d', None, 'admin@techlura.com', 'admin@techlura.com')
+INFO     sqlalchemy.engine.Engine:base.py:1848 INSERT INTO audit_logs (action, ip_address, details, user_id, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.785s ago] ('CREATE_PROGRAM', None, "Program 'Unlock Lock Track ddb0c9' (Code: PY-2026-006) created.", 'b6d1ba432d5c46938cb0487d36c14169', 'fe7c0937a332411592b21a35f32a62fd', None, None, None)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT internship_programs.code, internship_programs.title, internship_programs.short_description, internship_programs.description, internship_programs.duration, internship_programs.category, internship_programs.mode, internship_programs.price, internship_programs.start_date, internship_programs.end_date, internship_programs.eligibility, internship_programs.skills_required, internship_programs.required_skills, internship_programs.skills_learned, internship_programs.outcome, internship_programs.learning_outcomes, internship_programs.projects_included, internship_programs.certificate_included, internship_programs.offer_letter_included, internship_programs.certificates_issued, internship_programs.maximum_seats, internship_programs.status, internship_programs.opening_date, internship_programs.closing_date, internship_programs.max_applications, internship_programs.auto_close_seats, internship_programs.allow_waitlist, internship_programs.slug, internship_programs.meta_title, internship_programs.meta_description, internship_programs.thumbnail_url, internship_programs.brochure_url, internship_programs.primary_mentor_id, internship_programs.secondary_mentor_id, internship_programs.id, internship_programs.created_at, internship_programs.updated_at, internship_programs.deleted_at, internship_programs.created_by, internship_programs.updated_by 
+FROM internship_programs 
+WHERE internship_programs.id = ? AND internship_programs.deleted_at IS NULL
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.7826s ago] ('a2bfeeb294e0417dbbe94cc9954d258d',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT program_modules.program_id AS program_modules_program_id, program_modules.module_title AS program_modules_module_title, program_modules.module_description AS program_modules_module_description, program_modules.learning_objectives AS program_modules_learning_objectives, program_modules.estimated_duration AS program_modules_estimated_duration, program_modules.module_order AS program_modules_module_order, program_modules.unlock_type AS program_modules_unlock_type, program_modules.unlock_date AS program_modules_unlock_date, program_modules.is_manually_unlocked AS program_modules_is_manually_unlocked, program_modules.prerequisite_module_id AS program_modules_prerequisite_module_id, program_modules.is_published AS program_modules_is_published, program_modules.id AS program_modules_id, program_modules.created_at AS program_modules_created_at, program_modules.updated_at AS program_modules_updated_at, program_modules.deleted_at AS program_modules_deleted_at, program_modules.created_by AS program_modules_created_by, program_modules.updated_by AS program_modules_updated_by 
+FROM program_modules 
+WHERE program_modules.program_id IN (?) ORDER BY program_modules.module_order
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.7808s ago] ('a2bfeeb294e0417dbbe94cc9954d258d',)
+INFO     sqlalchemy.engine.Engine:base.py:2718 COMMIT
+INFO     sqlalchemy.engine.Engine:base.py:2712 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1848 INSERT INTO applications (full_name, email, phone, college, branch, year, resume_url, linkedin_url, github_url, portfolio_url, skills, experience, preferred_duration, why_join, declaration, program_id, status, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1848 [generated in 0.00023s] ('Bob Intern', 'intern@techlura.com', None, None, None, None, None, None, None, None, None, None, None, None, 1, 'a2bfeeb294e0417dbbe94cc9954d258d', 'Joined', '8cdd60a92315447a8b8dc75369c73171', None, None, None)
+INFO     sqlalchemy.engine.Engine:base.py:2718 COMMIT
+INFO     sqlalchemy.engine.Engine:base.py:2712 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ?
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 0.8216s ago] ('admin@techlura.com',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 1.052s ago] ('d15306bf25f04f7f94bd1b6f42493ff6',)
+INFO     sqlalchemy.engine.Engine:base.py:2715 ROLLBACK
+ERROR    fastapi:exceptions.py:69 Unhandled server error: 'ProgramModuleCreate' object has no attribute 'program_id'
+Traceback (most recent call last):
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 88, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\starlette\routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\starlette\routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\fastapi\routing.py", line 1650, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\fastapi\routing.py", line 2102, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\fastapi\routing.py", line 1670, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\fastapi\routing.py", line 1218, in handle
+    await app(scope, receive, send)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\fastapi\routing.py", line 143, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\fastapi\routing.py", line 129, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\fastapi\routing.py", line 683, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\fastapi\routing.py", line 337, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\api\v1\modules.py", line 128, in create_module
+    module = await ProgramModuleService.create_module(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\services\program_module.py", line 122, in create_module
+    program = await program_repo.get(db, module_in.program_id)
+                                         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\pydantic\main.py", line 1042, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'ProgramModuleCreate' object has no attribute 'program_id'
+___________________________ test_analytics_endpoint ___________________________
+tests\test_modules.py:321: in test_analytics_endpoint
+    mod_res = client.post("/api/v1/modules/", json=mod_payload, headers=admin_headers)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:555: in post
+    return super().post(
+.venv\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+.venv\Lib\site-packages\starlette\testclient.py:454: in request
+    return super().request(
+.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+.venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+.venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:356: in handle_request
+    raise exc
+.venv\Lib\site-packages\starlette\testclient.py:353: in handle_request
+    portal.call(self.app, scope, receive, send)
+.venv\Lib\site-packages\anyio\from_thread.py:338: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py:401: in __get_result
+    raise self._exception
+.venv\Lib\site-packages\anyio\from_thread.py:263: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\fastapi\applications.py:1162: in __call__
+    await super().__call__(scope, receive, send)
+.venv\Lib\site-packages\starlette\applications.py:90: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+.venv\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+.venv\Lib\site-packages\starlette\middleware\cors.py:88: in __call__
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+.venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\starlette\routing.py:660: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv\Lib\site-packages\starlette\routing.py:680: in app
+    await route.handle(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:1650: in handle
+    await self.original_router.handle(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:2102: in handle
+    await included_router._handle_selected(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:1670: in _handle_selected
+    await original_route.handle(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:1218: in handle
+    await app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:143: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+.venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv\Lib\site-packages\fastapi\routing.py:129: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\fastapi\routing.py:683: in app
+    raw_response = await run_endpoint_function(
+.venv\Lib\site-packages\fastapi\routing.py:337: in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api\v1\modules.py:128: in create_module
+    module = await ProgramModuleService.create_module(
+services\program_module.py:122: in create_module
+    program = await program_repo.get(db, module_in.program_id)
+                                         ^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\pydantic\main.py:1042: in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+E   AttributeError: 'ProgramModuleCreate' object has no attribute 'program_id'
+---------------------------- Captured stdout call -----------------------------
+2026-06-19 11:27:31,452 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-06-19 11:27:31,468 INFO sqlalchemy.engine.Engine SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ?
+2026-06-19 11:27:31,468 INFO sqlalchemy.engine.Engine [cached since 1.123s ago] ('admin@techlura.com',)
+2026-06-19 11:27:31,468 INFO sqlalchemy.engine.Engine SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+2026-06-19 11:27:31,468 INFO sqlalchemy.engine.Engine [cached since 1.353s ago] ('d15306bf25f04f7f94bd1b6f42493ff6',)
+2026-06-19 11:27:31,468 INFO sqlalchemy.engine.Engine SELECT internship_programs.code 
+FROM internship_programs 
+WHERE internship_programs.code LIKE ?
+2026-06-19 11:27:31,468 INFO sqlalchemy.engine.Engine [cached since 1.122s ago] ('DES-2026-%',)
+2026-06-19 11:27:31,468 INFO sqlalchemy.engine.Engine SELECT internship_programs.code, internship_programs.title, internship_programs.short_description, internship_programs.description, internship_programs.duration, internship_programs.category, internship_programs.mode, internship_programs.price, internship_programs.start_date, internship_programs.end_date, internship_programs.eligibility, internship_programs.skills_required, internship_programs.required_skills, internship_programs.skills_learned, internship_programs.outcome, internship_programs.learning_outcomes, internship_programs.projects_included, internship_programs.certificate_included, internship_programs.offer_letter_included, internship_programs.certificates_issued, internship_programs.maximum_seats, internship_programs.status, internship_programs.opening_date, internship_programs.closing_date, internship_programs.max_applications, internship_programs.auto_close_seats, internship_programs.allow_waitlist, internship_programs.slug, internship_programs.meta_title, internship_programs.meta_description, internship_programs.thumbnail_url, internship_programs.brochure_url, internship_programs.primary_mentor_id, internship_programs.secondary_mentor_id, internship_programs.id, internship_programs.created_at, internship_programs.updated_at, internship_programs.deleted_at, internship_programs.created_by, internship_programs.updated_by 
+FROM internship_programs 
+WHERE internship_programs.slug = ?
+2026-06-19 11:27:31,468 INFO sqlalchemy.engine.Engine [cached since 1.121s ago] ('analytics-test-4e1c59',)
+2026-06-19 11:27:31,468 INFO sqlalchemy.engine.Engine INSERT INTO internship_programs (code, title, short_description, description, duration, category, mode, price, start_date, end_date, eligibility, skills_required, required_skills, skills_learned, outcome, learning_outcomes, projects_included, certificate_included, offer_letter_included, certificates_issued, maximum_seats, status, opening_date, closing_date, max_applications, auto_close_seats, allow_waitlist, slug, meta_title, meta_description, thumbnail_url, brochure_url, primary_mentor_id, secondary_mentor_id, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+2026-06-19 11:27:31,468 INFO sqlalchemy.engine.Engine [cached since 1.118s ago] ('DES-2026-010', 'Analytics Test 4e1c59', None, None, None, 'Design', 'Online', 0.0, None, None, None, None, None, None, None, None, None, 1, 1, 0, 50, 'Applications Open', None, None, None, 1, 0, 'analytics-test-4e1c59', None, None, None, None, None, None, '23aae3fa53f642b3801bd0c8be24f650', None, 'admin@techlura.com', 'admin@techlura.com')
+2026-06-19 11:27:31,468 INFO sqlalchemy.engine.Engine INSERT INTO audit_logs (action, ip_address, details, user_id, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+2026-06-19 11:27:31,468 INFO sqlalchemy.engine.Engine [cached since 1.117s ago] ('CREATE_PROGRAM', None, "Program 'Analytics Test 4e1c59' (Code: DES-2026-010) created.", 'b6d1ba432d5c46938cb0487d36c14169', '66423e04b5a447c5a47d3f29ab27c866', None, None, None)
+2026-06-19 11:27:31,479 INFO sqlalchemy.engine.Engine SELECT internship_programs.code, internship_programs.title, internship_programs.short_description, internship_programs.description, internship_programs.duration, internship_programs.category, internship_programs.mode, internship_programs.price, internship_programs.start_date, internship_programs.end_date, internship_programs.eligibility, internship_programs.skills_required, internship_programs.required_skills, internship_programs.skills_learned, internship_programs.outcome, internship_programs.learning_outcomes, internship_programs.projects_included, internship_programs.certificate_included, internship_programs.offer_letter_included, internship_programs.certificates_issued, internship_programs.maximum_seats, internship_programs.status, internship_programs.opening_date, internship_programs.closing_date, internship_programs.max_applications, internship_programs.auto_close_seats, internship_programs.allow_waitlist, internship_programs.slug, internship_programs.meta_title, internship_programs.meta_description, internship_programs.thumbnail_url, internship_programs.brochure_url, internship_programs.primary_mentor_id, internship_programs.secondary_mentor_id, internship_programs.id, internship_programs.created_at, internship_programs.updated_at, internship_programs.deleted_at, internship_programs.created_by, internship_programs.updated_by 
+FROM internship_programs 
+WHERE internship_programs.id = ? AND internship_programs.deleted_at IS NULL
+2026-06-19 11:27:31,479 INFO sqlalchemy.engine.Engine [cached since 1.115s ago] ('23aae3fa53f642b3801bd0c8be24f650',)
+2026-06-19 11:27:31,479 INFO sqlalchemy.engine.Engine SELECT program_modules.program_id AS program_modules_program_id, program_modules.module_title AS program_modules_module_title, program_modules.module_description AS program_modules_module_description, program_modules.learning_objectives AS program_modules_learning_objectives, program_modules.estimated_duration AS program_modules_estimated_duration, program_modules.module_order AS program_modules_module_order, program_modules.unlock_type AS program_modules_unlock_type, program_modules.unlock_date AS program_modules_unlock_date, program_modules.is_manually_unlocked AS program_modules_is_manually_unlocked, program_modules.prerequisite_module_id AS program_modules_prerequisite_module_id, program_modules.is_published AS program_modules_is_published, program_modules.id AS program_modules_id, program_modules.created_at AS program_modules_created_at, program_modules.updated_at AS program_modules_updated_at, program_modules.deleted_at AS program_modules_deleted_at, program_modules.created_by AS program_modules_created_by, program_modules.updated_by AS program_modules_updated_by 
+FROM program_modules 
+WHERE program_modules.program_id IN (?) ORDER BY program_modules.module_order
+2026-06-19 11:27:31,479 INFO sqlalchemy.engine.Engine [cached since 1.113s ago] ('23aae3fa53f642b3801bd0c8be24f650',)
+2026-06-19 11:27:31,479 INFO sqlalchemy.engine.Engine COMMIT
+2026-06-19 11:27:31,487 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-06-19 11:27:31,490 INFO sqlalchemy.engine.Engine SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ?
+2026-06-19 11:27:31,490 INFO sqlalchemy.engine.Engine [cached since 1.145s ago] ('admin@techlura.com',)
+2026-06-19 11:27:31,490 INFO sqlalchemy.engine.Engine SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+2026-06-19 11:27:31,490 INFO sqlalchemy.engine.Engine [cached since 1.375s ago] ('d15306bf25f04f7f94bd1b6f42493ff6',)
+2026-06-19 11:27:31,492 INFO sqlalchemy.engine.Engine ROLLBACK
+------------------------------ Captured log call ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:2712 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ?
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 1.123s ago] ('admin@techlura.com',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 1.353s ago] ('d15306bf25f04f7f94bd1b6f42493ff6',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT internship_programs.code 
+FROM internship_programs 
+WHERE internship_programs.code LIKE ?
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 1.122s ago] ('DES-2026-%',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT internship_programs.code, internship_programs.title, internship_programs.short_description, internship_programs.description, internship_programs.duration, internship_programs.category, internship_programs.mode, internship_programs.price, internship_programs.start_date, internship_programs.end_date, internship_programs.eligibility, internship_programs.skills_required, internship_programs.required_skills, internship_programs.skills_learned, internship_programs.outcome, internship_programs.learning_outcomes, internship_programs.projects_included, internship_programs.certificate_included, internship_programs.offer_letter_included, internship_programs.certificates_issued, internship_programs.maximum_seats, internship_programs.status, internship_programs.opening_date, internship_programs.closing_date, internship_programs.max_applications, internship_programs.auto_close_seats, internship_programs.allow_waitlist, internship_programs.slug, internship_programs.meta_title, internship_programs.meta_description, internship_programs.thumbnail_url, internship_programs.brochure_url, internship_programs.primary_mentor_id, internship_programs.secondary_mentor_id, internship_programs.id, internship_programs.created_at, internship_programs.updated_at, internship_programs.deleted_at, internship_programs.created_by, internship_programs.updated_by 
+FROM internship_programs 
+WHERE internship_programs.slug = ?
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 1.121s ago] ('analytics-test-4e1c59',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 INSERT INTO internship_programs (code, title, short_description, description, duration, category, mode, price, start_date, end_date, eligibility, skills_required, required_skills, skills_learned, outcome, learning_outcomes, projects_included, certificate_included, offer_letter_included, certificates_issued, maximum_seats, status, opening_date, closing_date, max_applications, auto_close_seats, allow_waitlist, slug, meta_title, meta_description, thumbnail_url, brochure_url, primary_mentor_id, secondary_mentor_id, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 1.118s ago] ('DES-2026-010', 'Analytics Test 4e1c59', None, None, None, 'Design', 'Online', 0.0, None, None, None, None, None, None, None, None, None, 1, 1, 0, 50, 'Applications Open', None, None, None, 1, 0, 'analytics-test-4e1c59', None, None, None, None, None, None, '23aae3fa53f642b3801bd0c8be24f650', None, 'admin@techlura.com', 'admin@techlura.com')
+INFO     sqlalchemy.engine.Engine:base.py:1848 INSERT INTO audit_logs (action, ip_address, details, user_id, id, deleted_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 1.117s ago] ('CREATE_PROGRAM', None, "Program 'Analytics Test 4e1c59' (Code: DES-2026-010) created.", 'b6d1ba432d5c46938cb0487d36c14169', '66423e04b5a447c5a47d3f29ab27c866', None, None, None)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT internship_programs.code, internship_programs.title, internship_programs.short_description, internship_programs.description, internship_programs.duration, internship_programs.category, internship_programs.mode, internship_programs.price, internship_programs.start_date, internship_programs.end_date, internship_programs.eligibility, internship_programs.skills_required, internship_programs.required_skills, internship_programs.skills_learned, internship_programs.outcome, internship_programs.learning_outcomes, internship_programs.projects_included, internship_programs.certificate_included, internship_programs.offer_letter_included, internship_programs.certificates_issued, internship_programs.maximum_seats, internship_programs.status, internship_programs.opening_date, internship_programs.closing_date, internship_programs.max_applications, internship_programs.auto_close_seats, internship_programs.allow_waitlist, internship_programs.slug, internship_programs.meta_title, internship_programs.meta_description, internship_programs.thumbnail_url, internship_programs.brochure_url, internship_programs.primary_mentor_id, internship_programs.secondary_mentor_id, internship_programs.id, internship_programs.created_at, internship_programs.updated_at, internship_programs.deleted_at, internship_programs.created_by, internship_programs.updated_by 
+FROM internship_programs 
+WHERE internship_programs.id = ? AND internship_programs.deleted_at IS NULL
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 1.115s ago] ('23aae3fa53f642b3801bd0c8be24f650',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT program_modules.program_id AS program_modules_program_id, program_modules.module_title AS program_modules_module_title, program_modules.module_description AS program_modules_module_description, program_modules.learning_objectives AS program_modules_learning_objectives, program_modules.estimated_duration AS program_modules_estimated_duration, program_modules.module_order AS program_modules_module_order, program_modules.unlock_type AS program_modules_unlock_type, program_modules.unlock_date AS program_modules_unlock_date, program_modules.is_manually_unlocked AS program_modules_is_manually_unlocked, program_modules.prerequisite_module_id AS program_modules_prerequisite_module_id, program_modules.is_published AS program_modules_is_published, program_modules.id AS program_modules_id, program_modules.created_at AS program_modules_created_at, program_modules.updated_at AS program_modules_updated_at, program_modules.deleted_at AS program_modules_deleted_at, program_modules.created_by AS program_modules_created_by, program_modules.updated_by AS program_modules_updated_by 
+FROM program_modules 
+WHERE program_modules.program_id IN (?) ORDER BY program_modules.module_order
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 1.113s ago] ('23aae3fa53f642b3801bd0c8be24f650',)
+INFO     sqlalchemy.engine.Engine:base.py:2718 COMMIT
+INFO     sqlalchemy.engine.Engine:base.py:2712 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT users.email, users.hashed_password, users.full_name, users.phone, users.is_active, users.is_superuser, users.first_login_password_change, users.supabase_id, users.profile_image_url, users.department, users.designation, users.status, users.last_login, users.last_logout, users.last_password_change, users.role_id, users.id, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by 
+FROM users 
+WHERE users.email = ?
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 1.145s ago] ('admin@techlura.com',)
+INFO     sqlalchemy.engine.Engine:base.py:1848 SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description, roles.created_at AS roles_created_at, roles.updated_at AS roles_updated_at, roles.deleted_at AS roles_deleted_at, roles.created_by AS roles_created_by, roles.updated_by AS roles_updated_by 
+FROM roles 
+WHERE roles.id IN (?)
+INFO     sqlalchemy.engine.Engine:base.py:1848 [cached since 1.375s ago] ('d15306bf25f04f7f94bd1b6f42493ff6',)
+INFO     sqlalchemy.engine.Engine:base.py:2715 ROLLBACK
+ERROR    fastapi:exceptions.py:69 Unhandled server error: 'ProgramModuleCreate' object has no attribute 'program_id'
+Traceback (most recent call last):
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 88, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\starlette\routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\starlette\routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\fastapi\routing.py", line 1650, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\fastapi\routing.py", line 2102, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\fastapi\routing.py", line 1670, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\fastapi\routing.py", line 1218, in handle
+    await app(scope, receive, send)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\fastapi\routing.py", line 143, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\fastapi\routing.py", line 129, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\fastapi\routing.py", line 683, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\fastapi\routing.py", line 337, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\api\v1\modules.py", line 128, in create_module
+    module = await ProgramModuleService.create_module(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\services\program_module.py", line 122, in create_module
+    program = await program_repo.get(db, module_in.program_id)
+                                         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\pydantic\main.py", line 1042, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'ProgramModuleCreate' object has no attribute 'program_id'
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+core\config.py:5
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\core\config.py:5: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class Settings(BaseSettings):
+
+core\db\base_class.py:3
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\core\db\base_class.py:3: MovedIn20Warning: The ``declarative_base()`` function is now available as sqlalchemy.orm.declarative_base(). (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    Base = declarative_base()
+
+models\schemas.py:19
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\models\schemas.py:19: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class RoleOut(RoleBase):
+
+models\schemas.py:48
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\models\schemas.py:48: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class UserOut(UserBase):
+
+models\schemas.py:92
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\models\schemas.py:92: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ProgramOut(ProgramBase):
+
+models\schemas.py:126
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\models\schemas.py:126: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ApplicationOut(ApplicationBase):
+
+schemas\role.py:17
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\role.py:17: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class RoleOut(RoleBase):
+
+schemas\user.py:61
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\user.py:61: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class UserOut(UserBase):
+
+schemas\program.py:24
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\program.py:24: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ProgramModuleOut(ProgramModuleBase):
+
+schemas\program.py:127
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\program.py:127: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ProgramOut(ProgramBase):
+
+schemas\application.py:50
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\application.py:50: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ApplicationOut(ApplicationBase):
+
+schemas\attendance.py:21
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\attendance.py:21: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class AttendanceOut(AttendanceBase):
+
+schemas\task.py:24
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\task.py:24: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class TaskOut(TaskBase):
+
+schemas\assignment.py:24
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\assignment.py:24: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class AssignmentOut(AssignmentBase):
+
+schemas\interview.py:29
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\interview.py:29: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class InterviewOut(InterviewBase):
+
+schemas\notification.py:15
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\notification.py:15: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class NotificationOut(NotificationBase):
+
+schemas\certificate.py:19
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\certificate.py:19: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class CertificateOut(CertificateBase):
+
+schemas\audit_log.py:16
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\audit_log.py:16: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class AuditLogOut(AuditLogBase):
+
+schemas\setting.py:16
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\setting.py:16: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SettingOut(SettingBase):
+
+schemas\module.py:28
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\module.py:28: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ModuleResourceOut(ModuleResourceBase):
+
+schemas\module.py:49
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\module.py:49: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ResourceProgressOut(BaseModel):
+
+schemas\module.py:105
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\module.py:105: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class PrerequisiteModuleOut(BaseModel):
+
+schemas\module.py:113
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\schemas\module.py:113: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ProgramModuleOut(ProgramModuleBase):
+
+tests/test_modules.py::test_modules_crud_and_reordering
+tests/test_modules.py::test_resources_and_progress_tracking
+  C:\Users\bhadd\Downloads\jules_session_2828888698307768289_init-techlura-portal-2828888698307768289\backend\core\security.py:13: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    expire = datetime.utcnow() + timedelta(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_modules.py::test_modules_crud_and_reordering - AttributeErr...
+FAILED tests/test_modules.py::test_resources_and_progress_tracking - NameErro...
+FAILED tests/test_modules.py::test_unlock_logic_date_and_sequential - Attribu...
+FAILED tests/test_modules.py::test_analytics_endpoint - AttributeError: 'Prog...
+======================= 4 failed, 26 warnings in 2.91s ========================
