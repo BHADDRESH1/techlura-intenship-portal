@@ -44,9 +44,27 @@ ehthumbs.db
 Icon?
 
 # Application database and local assets
-backend/techlura.db*
+backend/techlura.db
+backend/techlura.db.bak
 backend/techlura.db-journal
 backend/techlura.db-shm
 backend/techlura.db-wal
 backend/assets/generated/
+
+# Test output files
 *.log
+backend/result.log
+backend/result_*.log
+backend/test_out.txt
+backend/test_error.txt
+backend/test_failure.txt
+backend/test_reorder_out.txt
+
+# SQLite database files
+*.db
+*.db.bak
+*.sqlite
+*.sqlite3
+
+# TypeScript build cache
+*.tsbuildinfo
