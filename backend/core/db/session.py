@@ -1,21 +1,34 @@
-from sqlalchemy import pool
-from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, AsyncSession
 from typing import AsyncGenerator
 import os
-from core.config import settings
 
-# Create async engine for database connection
-# Use NullPool during testing to prevent connection reuse across closed event loops
-is_testing = os.getenv("TESTING") == "1" or "test" in settings.DATABASE_URL
-
-engine = create_async_engine(
-    settings.DATABASE_URL,
-    echo=True, # Log SQL queries in console for debugging (optional)
-    future=True,
-    poolclass=pool.NullPool if is_testing else None
+from sqlalchemy import pool
+from sqlalchemy.ext.asyncio import (
+    AsyncSession,
+    async_sessionmaker,
+    create_async_engine,
 )
 
-# Async session maker config
+from core.config import settings
+
+# Use NullPool only during testing
+is_testing = (
+    os.getenv("TESTING") == "1"
+    or "test" in str(settings.DATABASE_URL).lower()
+)
+
+engine = create_async_engine(
+    str(settings.DATABASE_URL),
+    echo=True,
+    future=True,
+
+    # Required for Supabase Pooler + asyncpg
+    connect_args={
+        "statement_cache_size": 0,
+    },
+
+    poolclass=pool.NullPool if is_testing else None,
+)
+
 SessionLocal = async_sessionmaker(
     bind=engine,
     class_=AsyncSession,
@@ -25,9 +38,6 @@ SessionLocal = async_sessionmaker(
 )
 
 async def get_db() -> AsyncGenerator[AsyncSession, None]:
-    """
-    FastAPI dependency that yields a database session and closes it afterwards.
-    """
     async with SessionLocal() as session:
         try:
             yield session
