@@ -25,7 +25,10 @@ class Settings(BaseSettings):
     # Example: https://techlura.vercel.app,https://www.techlura.com
     ALLOWED_ORIGINS: str = os.getenv(
         "ALLOWED_ORIGINS",
-        "http://localhost:3000,http://127.0.0.1:3000"
+        "http://localhost:3000,http://127.0.0.1:3000,"
+        "https://techlura-intenship-portal.vercel.app,"
+        "https://techlura-intenship-portal-git-master-bhaddresh1s-projects.vercel.app,"
+        "https://techlura-intenship-portal-bhaddresh1s-projects.vercel.app"
     )
 
     # Logging
